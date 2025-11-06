@@ -1,3 +1,5 @@
+import Editor from "@/components/editor/editor"
+
 interface DocumentIdPageProps {
   params: Promise<{
     documentId: string;
@@ -12,6 +14,7 @@ export default async function DocumentIdPage({ params }: DocumentIdPageProps) {
   return (
     <div>
       Document Id: {documentId}
+      <Editor />
     </div>
   );
 }

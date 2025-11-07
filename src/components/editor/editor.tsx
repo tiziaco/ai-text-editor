@@ -14,10 +14,61 @@ export default function Editor() {
 				style: "padding-left: 56px; padding-right: 56px;",
 				class: "focus:outline-none print:border-0 bg-white border border-[#C7C7C7] flex flex-col min-h-[1054px] w-[816px] p-8 cursor-text",
 			},
+			handlePaste: (view, event: ClipboardEvent) => {
+				// Prefer TipTap/ProseMirror-level handling so it runs inside the editor pipeline
+				const clipboard = event.clipboardData
+				if (!clipboard) return false
+
+				// 1) Handle image files (screenshots, direct image copy)
+				if (clipboard.items) {
+					const files: File[] = []
+					for (let i = 0; i < clipboard.items.length; i++) {
+						const item = clipboard.items[i]
+						if (item.type && item.type.startsWith('image/')) {
+							const file = item.getAsFile()
+							if (file) files.push(file)
+						}
+					}
+
+					if (files.length > 0) {
+						event.preventDefault()
+						files.forEach((file) => {
+							const reader = new FileReader()
+							reader.addEventListener('load', () => {
+								const src = reader.result as string
+								// `editor` will be available at runtime; use its command API to insert the image
+								// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+								// @ts-ignore
+								editor?.chain().focus().setImage({ src }).run()
+							})
+							reader.readAsDataURL(file)
+						})
+						return true
+					}
+				}
+
+				// 2) Handle HTML pasted content (copy-from-web often provides an <img> tag)
+				const html = clipboard.getData('text/html')
+				if (html) {
+					const m = html.match(/<img[^>]+src=["']?([^"' >]+)["']?[^>]*>/i)
+					if (m && m[1]) {
+						event.preventDefault()
+						const src = m[1]
+						// Insert as remote URL or data URL
+						// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+						// @ts-ignore
+						editor?.chain().focus().setImage({ src }).run()
+						return true
+					}
+				}
+
+				// Let the editor handle other paste types
+				return false
+			},
 		},
 		extensions: [
 			StarterKit,
-			Image,
+			Image.configure({ allowBase64: true }),
 			TableKit,
 			TaskItem.configure({
 				nested: true,
@@ -45,7 +96,7 @@ export default function Editor() {
 	return (
 		<div className="size-full overflow-x-auto bg-[#F9FBFD] px-4 print:p-0 print:bg-white print:overflow-visible">
 			<div className="min-w-max flex justify-center w-[816px] py-4 print:py-0 mx-auto print:w-full print:min-w-0">
-				<EditorContent editor={editor} />
+				<EditorContent editor={editor}/>
 			</div>
 		</div>
 	)

@@ -2,6 +2,7 @@
 
 import { useEditor, EditorContent } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
+import Image from '@tiptap/extension-image'
 import TaskList from '@tiptap/extension-task-list'
 import TaskItem from '@tiptap/extension-task-item'
 import { TableKit } from '@tiptap/extension-table'
@@ -16,6 +17,7 @@ export default function Editor() {
 		},
 		extensions: [
 			StarterKit,
+			Image,
 			TableKit,
 			TaskItem.configure({
 				nested: true,

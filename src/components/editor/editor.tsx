@@ -4,6 +4,7 @@ import { useEditor, EditorContent } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
 import TaskList from '@tiptap/extension-task-list'
 import TaskItem from '@tiptap/extension-task-item'
+import { TableKit } from '@tiptap/extension-table'
 
 export default function Editor() {
 	const editor = useEditor({
@@ -15,12 +16,26 @@ export default function Editor() {
 		},
 		extensions: [
 			StarterKit,
+			TableKit,
 			TaskItem.configure({
 				nested: true,
 			}),
 			TaskList,
 		],
-		content: '<p>Hello World!</p>',
+		content: `<table>
+          <tbody>
+            <tr>
+              <th>Name</th>
+              <th colspan="3">Description</th>
+            </tr>
+            <tr>
+              <td>Cyndi Lauper</td>
+              <td>Singer</td>
+              <td>Songwriter</td>
+              <td>Actress</td>
+            </tr>
+          </tbody>
+        </table>`,
 		// Don't render immediately on the server to avoid SSR issues
 		immediatelyRender: false,
 	})

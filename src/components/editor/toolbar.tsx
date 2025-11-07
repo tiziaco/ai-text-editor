@@ -59,28 +59,36 @@ export default function Toolbar() {
 			{
 				label: "Bold",
 				icon: BoldIcon,
-				onClick: () => {},
-				isActive: false,
+				onClick: () => {
+					editor?.chain().focus().toggleBold().run();
+				},
+				isActive: editor?.isActive('bold') || false,
 			},
 			{
 				label: "Italic",
 				icon: ItalicIcon,
-				onClick: () => {},
-				isActive: false,
+				onClick: () => {
+					editor?.chain().focus().toggleItalic().run();
+				},
+				isActive: editor?.isActive('italic') || false,
 			},
 		],
 		[
 			{
 				label: "Underline",
 				icon: UnderlineIcon,
-				onClick: () => {},
-				isActive: false,
+				onClick: () => {
+					editor?.chain().focus().toggleUnderline().run();
+				},
+				isActive: editor?.isActive('underline') || false,
 			},
 			{
 				label: "Strikethrough",
 				icon: StrikethroughIcon,
-				onClick: () => {},
-				isActive: false,
+				onClick: () => {
+					editor?.chain().focus().toggleStrike().run();
+				},
+				isActive: editor?.isActive('strike') || false,
 			},
 		],
 	]

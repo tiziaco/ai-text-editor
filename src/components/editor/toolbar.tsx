@@ -1,0 +1,89 @@
+"use client";
+
+import { cn } from '@/lib/utils';
+import { useEditorStore } from '@/store/use-editor-store';
+import { BoldIcon, ItalicIcon, LucideIcon, StrikethroughIcon, UnderlineIcon, Undo2Icon } from 'lucide-react';
+
+interface ToolbarButtonProps {
+onClick?: () => void; isActive?: boolean;
+icon: LucideIcon;
+};
+
+function ToolbarButtonComponent({ onClick, isActive, icon: Icon }: ToolbarButtonProps) {
+  return (
+	<button
+		type="button"
+		onClick={onClick}
+		className={cn(
+			"text-sm h-7 min-w-7 flex items-center justify-center rounded-sm hover:bg-neutral-200/80",
+			isActive && "bg-neutral-200/80"
+		)}
+	>
+		<Icon className="size-4" />
+	</button>
+  )
+}
+
+export default function Toolbar() {
+	const { editor } = useEditorStore();
+	const sections: {
+		label: string,
+		icon: LucideIcon,
+		onClick: () => void,
+		isActive?: boolean,
+	}[][] = [
+		[
+			{
+				label: "Undo",
+				icon: Undo2Icon,
+				onClick: () => {
+					editor?.chain().focus().undo().run();
+				},
+			},
+		],
+		[
+			{
+				label: "Bold",
+				icon: BoldIcon,
+				onClick: () => {},
+				isActive: false,
+			},
+			{
+				label: "Italic",
+				icon: ItalicIcon,
+				onClick: () => {},
+				isActive: false,
+			},
+		],
+		[
+			{
+				label: "Underline",
+				icon: UnderlineIcon,
+				onClick: () => {},
+				isActive: false,
+			},
+			{
+				label: "Strikethrough",
+				icon: StrikethroughIcon,
+				onClick: () => {},
+				isActive: false,
+			},
+		],
+	]
+  return (
+	<div className="bg-muted px-2.5 py-0.5 rounded-[3xl] min-h-[10] flex items-center gap-x-0.5 overflow-x-auto">
+		{sections.map((group, index) => (
+			<div key={index} className="flex items-center space-x-0.5">
+				{group.map((item) => (
+					<ToolbarButtonComponent
+						key={item.label}
+						onClick={item.onClick}
+						isActive={item.isActive}
+						icon={item.icon}
+					/>
+				))}
+			</div>
+		))}
+	</div>
+  )
+}

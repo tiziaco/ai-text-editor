@@ -2,6 +2,8 @@
 
 import { useEditor, EditorContent } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
+import TaskList from '@tiptap/extension-task-list'
+import TaskItem from '@tiptap/extension-task-item'
 
 export default function Editor() {
 	const editor = useEditor({
@@ -11,7 +13,13 @@ export default function Editor() {
 				class: "focus:outline-none print:border-0 bg-white border border-[#C7C7C7] flex flex-col min-h-[1054px] w-[816px] p-8 cursor-text",
 			},
 		},
-		extensions: [StarterKit],
+		extensions: [
+			StarterKit,
+			TaskItem.configure({
+				nested: true,
+			}),
+			TaskList,
+		],
 		content: '<p>Hello World!</p>',
 		// Don't render immediately on the server to avoid SSR issues
 		immediatelyRender: false,

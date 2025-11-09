@@ -3,7 +3,7 @@
 import { Fragment } from 'react';
 import { cn } from '@/lib/utils';
 import { useEditorStore } from '@/store/use-editor-store';
-import { BoldIcon, ItalicIcon, LucideIcon, MessageSquarePlusIcon, PrinterIcon, Redo2Icon, SpellCheckIcon, StrikethroughIcon, UnderlineIcon, Undo2Icon } from 'lucide-react';
+import { BoldIcon, ItalicIcon, ListTodoIcon, LucideIcon, MessageSquarePlusIcon, PrinterIcon, Redo2Icon, RemoveFormattingIcon, SpellCheckIcon, StrikethroughIcon, UnderlineIcon, Undo2Icon } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 
 interface ToolbarButtonProps {
@@ -108,7 +108,22 @@ export default function Toolbar() {
 					console.log("TODO: Comment");
 				},
 				isActive: false,
-			}
+			},
+			{
+				label: "List Todo",
+				icon: ListTodoIcon,
+				onClick: () => {
+					editor?.chain().focus().toggleTaskList().run();
+				},
+				isActive: editor?.isActive('taskList') || false,
+			},
+			{
+				label: "Remove Formatting",
+				icon: RemoveFormattingIcon,
+				onClick: () => {
+					editor?.chain().focus().unsetAllMarks().run();
+				},
+			},
 		]
 	]
   return (

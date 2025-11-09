@@ -1,8 +1,10 @@
 "use client";
 
+import { Fragment } from 'react';
 import { cn } from '@/lib/utils';
 import { useEditorStore } from '@/store/use-editor-store';
 import { BoldIcon, ItalicIcon, LucideIcon, MessageSquarePlusIcon, PrinterIcon, Redo2Icon, SpellCheckIcon, StrikethroughIcon, UnderlineIcon, Undo2Icon } from 'lucide-react';
+import { Separator } from '@/components/ui/separator';
 
 interface ToolbarButtonProps {
 onClick?: () => void; isActive?: boolean;
@@ -112,7 +114,8 @@ export default function Toolbar() {
   return (
 	<div className="bg-muted px-2.5 py-0.5 rounded-[3xl] min-h-[10] flex items-center gap-x-0.5 overflow-x-auto">
 		{sections.map((group, index) => (
-			<div key={index} className="flex items-center space-x-0.5">
+			<Fragment key={index}>
+
 				{group.map((item) => (
 					<ToolbarButtonComponent
 						key={item.label}
@@ -121,7 +124,13 @@ export default function Toolbar() {
 						icon={item.icon}
 					/>
 				))}
-			</div>
+
+				{index < sections.length - 1 && (
+					<div className="mx-1 h-5">
+						<Separator orientation="vertical" className="bg-neutral-300" />
+					</div>
+					)}
+				</Fragment>
 		))}
 	</div>
   )

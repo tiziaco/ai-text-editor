@@ -31,8 +31,8 @@ export default function Editor() {
 		onFocus({ editor }) {
 			setEditor(editor)
 		},
-		onBlur() {
-			setEditor(null)
+		onBlur({ editor }) {
+			setEditor(editor)
 		},
 		onContentError({ editor }) {
 			setEditor(editor)

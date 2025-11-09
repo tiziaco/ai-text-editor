@@ -3,7 +3,7 @@
 import { Fragment } from 'react';
 import { cn } from '@/lib/utils';
 import { useEditorStore } from '@/store/use-editor-store';
-import { BoldIcon, ChevronDownIcon, ItalicIcon, ListTodoIcon, LucideIcon, MessageSquarePlusIcon, PrinterIcon, Redo2Icon, RemoveFormattingIcon, SpellCheckIcon, StrikethroughIcon, UnderlineIcon, Undo2Icon } from 'lucide-react';
+import { BoldIcon, ChevronDownIcon, HighlighterIcon, ItalicIcon, ListTodoIcon, LucideIcon, MessageSquarePlusIcon, PrinterIcon, Redo2Icon, RemoveFormattingIcon, SpellCheckIcon, StrikethroughIcon, UnderlineIcon, Undo2Icon } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Level } from '@tiptap/extension-heading';
@@ -47,6 +47,33 @@ function TextColorButton() {
 					)}>
 					<span className="text-sm">A</span>
 					<div className="h-0.5 w-full" style={{ backgroundColor: value }}></div>
+				</button>
+			</DropdownMenuTrigger>
+			<DropdownMenuContent className="p-2.5">
+				<CirclePicker color={value} onChange={onChange} />
+			</DropdownMenuContent>
+		</DropdownMenu>
+	);
+}
+
+
+function HighlightColorButton() {
+	const { editor } = useEditorStore();
+
+	const value = editor?.getAttributes("highlight").color || "#FFFFFF";
+
+	const onChange = (color: ColorResult) => {
+		editor?.chain().focus().setHighlight({ color: color.hex }).run();
+	};
+	return (
+		<DropdownMenu>
+			<DropdownMenuTrigger asChild>
+				<button
+					type="button"
+					className={cn(
+						"h-7 w-7 shrink-0 flex flex-col items-center justify-center rounded-sm hover:bg-neutral-200/80 px-1.5"
+					)}>
+					<HighlighterIcon className="size-4" />
 				</button>
 			</DropdownMenuTrigger>
 			<DropdownMenuContent className="p-2.5">
@@ -286,6 +313,7 @@ export default function Toolbar() {
 			<FontFamilyButton />
 			<HeadingLevelButton />
 			<TextColorButton />
+			<HighlightColorButton />
 	</div>
   )
 }

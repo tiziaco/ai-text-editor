@@ -1,13 +1,15 @@
 "use client";
 
-import { Fragment } from 'react';
+import { Fragment, useState } from 'react';
 import { cn } from '@/lib/utils';
 import { useEditorStore } from '@/store/use-editor-store';
-import { BoldIcon, ChevronDownIcon, HighlighterIcon, ItalicIcon, ListTodoIcon, LucideIcon, MessageSquarePlusIcon, PrinterIcon, Redo2Icon, RemoveFormattingIcon, SpellCheckIcon, StrikethroughIcon, UnderlineIcon, Undo2Icon } from 'lucide-react';
+import { BoldIcon, ChevronDownIcon, HighlighterIcon, ItalicIcon, Link2Icon, ListTodoIcon, LucideIcon, MessageSquarePlusIcon, PrinterIcon, Redo2Icon, RemoveFormattingIcon, SpellCheckIcon, StrikethroughIcon, UnderlineIcon, Undo2Icon } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Level } from '@tiptap/extension-heading';
 import { type ColorResult, CirclePicker } from 'react-color';
+import { Input } from '@/components/ui/input';
+import { Button } from '../ui/button';
 
 interface ToolbarButtonProps {
 onClick?: () => void; isActive?: boolean;
@@ -28,6 +30,46 @@ function ToolbarButtonComponent({ onClick, isActive, icon: Icon }: ToolbarButton
 	</button>
   )
 }
+
+
+function LinkButton() {
+	const { editor } = useEditorStore();
+
+	const [value, setValue] = useState("");
+
+	const onChange = (href: string) => {
+		editor?.chain().focus().extendMarkRange('link').setLink({ href }).run();
+		setValue("");
+	};
+	return (
+		<DropdownMenu onOpenChange={ (open) => {
+			if (open) {
+				setValue (editor?.getAttributes ("link").href || "");
+			}
+		}}>
+			<DropdownMenuTrigger asChild>
+				<button
+					type="button"
+					className={cn(
+						"h-7 w-7 shrink-0 flex flex-col items-center justify-center rounded-sm hover:bg-neutral-200/80 px-1.5"
+					)}>
+					<Link2Icon className="size-4" />
+				</button>
+			</DropdownMenuTrigger>
+			<DropdownMenuContent className="p-2.5 flex items-center gap-x-2">
+					<Input
+						type="text"
+						value={value}
+						onChange={(e) => setValue(e.target.value)}
+						placeholder="https://example.com"
+					/>
+					<Button onClick={() => onChange(value)}>
+						Apply
+					</Button>
+			</DropdownMenuContent>
+		</DropdownMenu>
+	);
+};
 
 function TextColorButton() {
 	const { editor } = useEditorStore();
@@ -314,6 +356,8 @@ export default function Toolbar() {
 			<HeadingLevelButton />
 			<TextColorButton />
 			<HighlightColorButton />
+			<LinkButton />
 	</div>
   )
 }
+

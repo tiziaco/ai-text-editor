@@ -2,7 +2,7 @@
 
 import { cn } from '@/lib/utils';
 import { useEditorStore } from '@/store/use-editor-store';
-import { BoldIcon, ItalicIcon, LucideIcon, PrinterIcon, Redo2Icon, StrikethroughIcon, UnderlineIcon, Undo2Icon } from 'lucide-react';
+import { BoldIcon, ItalicIcon, LucideIcon, MessageSquarePlusIcon, PrinterIcon, Redo2Icon, SpellCheckIcon, StrikethroughIcon, UnderlineIcon, Undo2Icon } from 'lucide-react';
 
 interface ToolbarButtonProps {
 onClick?: () => void; isActive?: boolean;
@@ -26,6 +26,7 @@ function ToolbarButtonComponent({ onClick, isActive, icon: Icon }: ToolbarButton
 
 export default function Toolbar() {
 	const { editor } = useEditorStore();
+
 	const sections: {
 		label: string,
 		icon: LucideIcon,
@@ -53,6 +54,14 @@ export default function Toolbar() {
 				onClick: () => {
 					window.print();
 				},
+			},
+			{
+				label: "Spell Check",
+				icon: SpellCheckIcon,
+				onClick: () =>{
+					const current = editor?.view.dom.getAttribute("spellcheck");
+					editor?.view.dom.setAttribute("spellcheck", current === "false" ? "true" : "false");
+				},
 			}
 		],
 		[
@@ -72,8 +81,6 @@ export default function Toolbar() {
 				},
 				isActive: editor?.isActive('italic') || false,
 			},
-		],
-		[
 			{
 				label: "Underline",
 				icon: UnderlineIcon,
@@ -91,6 +98,16 @@ export default function Toolbar() {
 				isActive: editor?.isActive('strike') || false,
 			},
 		],
+		[
+			{
+				label: "Comment",
+				icon: MessageSquarePlusIcon,
+				onClick: () => {
+					console.log("TODO: Comment");
+				},
+				isActive: false,
+			}
+		]
 	]
   return (
 	<div className="bg-muted px-2.5 py-0.5 rounded-[3xl] min-h-[10] flex items-center gap-x-0.5 overflow-x-auto">

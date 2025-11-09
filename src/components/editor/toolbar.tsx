@@ -7,6 +7,7 @@ import { BoldIcon, ChevronDownIcon, ItalicIcon, ListTodoIcon, LucideIcon, Messag
 import { Separator } from '@/components/ui/separator';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Level } from '@tiptap/extension-heading';
+import { type ColorResult, CirclePicker } from 'react-color';
 
 interface ToolbarButtonProps {
 onClick?: () => void; isActive?: boolean;
@@ -26,6 +27,33 @@ function ToolbarButtonComponent({ onClick, isActive, icon: Icon }: ToolbarButton
 		<Icon className="size-4" />
 	</button>
   )
+}
+
+function TextColorButton() {
+	const { editor } = useEditorStore();
+
+	const value = editor?.getAttributes("textStyle").color || "#000000";
+
+	const onChange = (color: ColorResult) => {
+		editor?.chain().focus().setColor(color.hex).run();
+	};
+	return (
+		<DropdownMenu>
+			<DropdownMenuTrigger asChild>
+				<button
+					type="button"
+					className={cn(
+						"h-7 w-7 shrink-0 flex flex-col items-center justify-center rounded-sm hover:bg-neutral-200/80 px-1.5"
+					)}>
+					<span className="text-sm">A</span>
+					<div className="h-0.5 w-full" style={{ backgroundColor: value }}></div>
+				</button>
+			</DropdownMenuTrigger>
+			<DropdownMenuContent className="p-2.5">
+				<CirclePicker color={value} onChange={onChange} />
+			</DropdownMenuContent>
+		</DropdownMenu>
+	);
 }
 
 
@@ -257,6 +285,7 @@ export default function Toolbar() {
 			))}
 			<FontFamilyButton />
 			<HeadingLevelButton />
+			<TextColorButton />
 	</div>
   )
 }

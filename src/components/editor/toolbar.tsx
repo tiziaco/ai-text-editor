@@ -3,17 +3,25 @@
 import { Fragment, useState } from 'react';
 import { cn } from '@/lib/utils';
 import { useEditorStore } from '@/store/use-editor-store';
-import { BoldIcon, ChevronDownIcon, HighlighterIcon, ItalicIcon, Link2Icon, ListTodoIcon, LucideIcon, MessageSquarePlusIcon, PrinterIcon, Redo2Icon, RemoveFormattingIcon, SpellCheckIcon, StrikethroughIcon, UnderlineIcon, Undo2Icon } from 'lucide-react';
+import { BoldIcon, ChevronDownIcon, HighlighterIcon, ImageIcon, ItalicIcon, Link2Icon, ListTodoIcon, LucideIcon, MessageSquarePlusIcon, PrinterIcon, Redo2Icon, RemoveFormattingIcon, SearchIcon, SpellCheckIcon, StrikethroughIcon, UnderlineIcon, Undo2Icon, UploadIcon } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+import {
+	Dialog,
+	DialogContent,
+	DialogFooter,
+	DialogHeader,
+	DialogTitle,
+} from "@/components/ui/dialog";
 import { Level } from '@tiptap/extension-heading';
 import { type ColorResult, CirclePicker } from 'react-color';
 import { Input } from '@/components/ui/input';
 import { Button } from '../ui/button';
 
+
 interface ToolbarButtonProps {
-onClick?: () => void; isActive?: boolean;
-icon: LucideIcon;
+	onClick?: () => void; isActive?: boolean;
+	icon: LucideIcon;
 };
 
 function ToolbarButtonComponent({ onClick, isActive, icon: Icon }: ToolbarButtonProps) {
@@ -30,6 +38,93 @@ function ToolbarButtonComponent({ onClick, isActive, icon: Icon }: ToolbarButton
 	</button>
   )
 }
+
+
+function ImageButton() {
+	const { editor } = useEditorStore();
+	const [imageUrl, setImageUrl] = useState("");
+	const [isDialogOpen, setIsDialogOpen] = useState(false);
+
+	const onChange = (src: string) => {
+		editor?.chain().focus().setImage({ src }).run();
+		// setImageUrl("");
+	};
+
+	const onUpload = () => {
+		const input = document.createElement("input");
+		input.type = "file";
+		input.accept = "image/*";
+		input.onchange = (e) => {
+			const file = (e.target as HTMLInputElement).files?.[0];
+			if (file) {
+				const imageUrl = URL.createObjectURL(file);
+				onChange(imageUrl);
+			}
+		};
+		input.click();
+	};
+
+	const handleImageUrlSubmit = () => {
+		if (imageUrl) {
+			onChange(imageUrl);
+			setImageUrl("");
+			setIsDialogOpen(false);
+		}
+	};
+
+	return (
+		<>
+			<DropdownMenu>
+				<DropdownMenuTrigger asChild>
+					<button
+						type="button"
+						className={cn(
+							"h-7 w-7 shrink-0 flex flex-col items-center justify-center rounded-sm hover:bg-neutral-200/80 px-1.5"
+						)}>
+						<ImageIcon className="size-4" />
+					</button>
+				</DropdownMenuTrigger>
+				<DropdownMenuContent className="p-2.5 flex flex-col items-start gap-x-2">
+					<DropdownMenuItem className="w-full" onClick={() => onUpload()}>
+						<UploadIcon className="size-4 mr-2" />
+						Upload
+					</DropdownMenuItem>
+					<DropdownMenuItem onClick={() => setIsDialogOpen(true)}>
+						<SearchIcon className="size-4 mr-2" />
+						Paste image URL
+					</DropdownMenuItem>
+
+				</DropdownMenuContent>
+			</DropdownMenu>
+
+			<Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+				<DialogContent>
+					<DialogHeader>
+						<DialogTitle>Insert Image URL</DialogTitle>
+					</DialogHeader>
+					<DialogHeader>
+						<Input
+							type="text"
+							value={imageUrl}
+							onChange={(e) => setImageUrl(e.target.value)}
+							onKeyDown={(e) => {
+								if (e.key === "Enter") {
+									handleImageUrlSubmit();
+								}
+							}}
+							placeholder="https://example.com/image.png"
+						/>
+					</DialogHeader>
+					<DialogFooter>
+						<Button variant="secondary" onClick={() => setIsDialogOpen(false)}>Cancel</Button>
+						<Button onClick={handleImageUrlSubmit}>Insert Image</Button>
+					</DialogFooter>
+				</DialogContent>
+			</Dialog>
+
+		</>
+	);
+};
 
 
 function LinkButton() {
@@ -357,6 +452,7 @@ export default function Toolbar() {
 			<TextColorButton />
 			<HighlightColorButton />
 			<LinkButton />
+			<ImageButton />
 	</div>
   )
 }

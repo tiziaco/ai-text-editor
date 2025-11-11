@@ -3,7 +3,7 @@
 import { Fragment, useState } from 'react';
 import { cn } from '@/lib/utils';
 import { useEditorStore } from '@/store/use-editor-store';
-import { BoldIcon, ChevronDownIcon, HighlighterIcon, ImageIcon, ItalicIcon, Link2Icon, ListTodoIcon, LucideIcon, MessageSquarePlusIcon, PrinterIcon, Redo2Icon, RemoveFormattingIcon, SearchIcon, SpellCheckIcon, StrikethroughIcon, UnderlineIcon, Undo2Icon, UploadIcon } from 'lucide-react';
+import { AlignCenterIcon, AlignJustifyIcon, AlignLeft, AlignLeftIcon, AlignRightIcon, BoldIcon, ChevronDownIcon, HighlighterIcon, ImageIcon, ItalicIcon, Link2Icon, ListTodoIcon, LucideIcon, MessageSquarePlusIcon, PrinterIcon, Redo2Icon, RemoveFormattingIcon, SearchIcon, SpellCheckIcon, StrikethroughIcon, UnderlineIcon, Undo2Icon, UploadIcon } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import {
@@ -37,6 +37,41 @@ function ToolbarButtonComponent({ onClick, isActive, icon: Icon }: ToolbarButton
 		<Icon className="size-4" />
 	</button>
   )
+}
+
+function AlignButton() {
+	const { editor } = useEditorStore();
+
+	const alignments = [
+		{ label: "Left", value: "left", icon: AlignLeftIcon },
+		{ label: "Center", value: "center", icon: AlignCenterIcon },
+		{ label: "Right", value: "right", icon: AlignRightIcon },
+		{ label: "Justify", value: "justify", icon: AlignJustifyIcon },
+	];
+	return (
+		<DropdownMenu>
+			<DropdownMenuTrigger asChild>
+				<button
+					type="button"
+					className={cn(
+						"h-7 w-7 shrink-0 flex flex-col items-center justify-center rounded-sm hover:bg-neutral-200/80 px-1.5"
+					)}>
+					<AlignLeftIcon className="size-4" />
+				</button>
+			</DropdownMenuTrigger>
+			<DropdownMenuContent className="p-2.5">
+				{alignments.map(({ label, value, icon: Icon }) => (
+					<DropdownMenuItem
+						key={value}
+						onClick={() => editor?.chain().focus().setTextAlign(value).run()}
+					>
+						<Icon className="size-4 mr-2" />
+						{label}
+					</DropdownMenuItem>
+				))}
+			</DropdownMenuContent>
+		</DropdownMenu>
+	);
 }
 
 
@@ -453,6 +488,7 @@ export default function Toolbar() {
 			<HighlightColorButton />
 			<LinkButton />
 			<ImageButton />
+			<AlignButton />
 	</div>
   )
 }

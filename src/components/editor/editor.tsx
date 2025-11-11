@@ -8,6 +8,7 @@ import TaskList from '@tiptap/extension-task-list'
 import TaskItem from '@tiptap/extension-task-item'
 import Higlight from '@tiptap/extension-highlight'
 import Link from '@tiptap/extension-link'
+import TextAlign from '@tiptap/extension-text-align'
 import { TableKit } from '@tiptap/extension-table'
 import { TextStyleKit } from '@tiptap/extension-text-style'
 import { useEditorStore } from '@/store/use-editor-store'
@@ -99,6 +100,9 @@ export default function Editor() {
 		},
 		extensions: [
 			StarterKit,
+			TextAlign.configure({
+				types: ['heading', 'paragraph'],
+			}),
 			Link.configure({ 
 				openOnClick: false,
 				autolink: true,

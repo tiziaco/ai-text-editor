@@ -61,13 +61,17 @@ function AlignButton() {
 			</DropdownMenuTrigger>
 			<DropdownMenuContent className="p-2.5">
 				{alignments.map(({ label, value, icon: Icon }) => (
-					<DropdownMenuItem
+					<button
+						className={cn(
+							"flex w-full items-center gap-x-2 px-2 py-1 rounded-sm hover:bg-neutral-200/80",
+							editor?.isActive({ textAlign: value }) && "bg-neutral-200/80"
+						)}
 						key={value}
 						onClick={() => editor?.chain().focus().setTextAlign(value).run()}
 					>
 						<Icon className="size-4 mr-2" />
 						{label}
-					</DropdownMenuItem>
+					</button>
 				))}
 			</DropdownMenuContent>
 		</DropdownMenu>
@@ -111,7 +115,7 @@ function ListButton() {
 				{lists.map(({ label, icon: Icon, onClick, isActive }) => (
 					<button
 						className={cn(
-							"flex items-center gap-x-2 px-2 py-1 rounded-sm hover:bg-neutral-200/80",
+							"flex w-full items-center gap-x-2 px-2 py-1 rounded-sm hover:bg-neutral-200/80",
 							isActive() && "bg-neutral-200/80"
 						)}
 						key={label}

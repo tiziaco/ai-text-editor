@@ -3,7 +3,7 @@
 import { Fragment, useState } from 'react';
 import { cn } from '@/lib/utils';
 import { useEditorStore } from '@/store/use-editor-store';
-import { AlignCenterIcon, AlignJustifyIcon, AlignLeft, AlignLeftIcon, AlignRightIcon, BoldIcon, ChevronDownIcon, HighlighterIcon, ImageIcon, ItalicIcon, Link2Icon, ListTodoIcon, LucideIcon, MessageSquarePlusIcon, PrinterIcon, Redo2Icon, RemoveFormattingIcon, SearchIcon, SpellCheckIcon, StrikethroughIcon, UnderlineIcon, Undo2Icon, UploadIcon } from 'lucide-react';
+import { AlignCenterIcon, AlignJustifyIcon, AlignLeft, AlignLeftIcon, AlignRightIcon, BoldIcon, ChevronDownIcon, HighlighterIcon, ImageIcon, ItalicIcon, Link2Icon, ListIcon, ListTodoIcon, LucideIcon, MessageSquarePlusIcon, PrinterIcon, Redo2Icon, RemoveFormattingIcon, SearchIcon, SpellCheckIcon, StrikethroughIcon, UnderlineIcon, Undo2Icon, UploadIcon } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import {
@@ -68,6 +68,58 @@ function AlignButton() {
 						<Icon className="size-4 mr-2" />
 						{label}
 					</DropdownMenuItem>
+				))}
+			</DropdownMenuContent>
+		</DropdownMenu>
+	);
+}
+
+
+function ListButton() {
+	const { editor } = useEditorStore();
+
+	const lists = [
+		{
+			label: "Bullet List",
+			icon: ListIcon,
+			isActive: () => editor?.isActive('bulletList') || false,
+			onClick: () => {
+				editor?.chain().focus().toggleBulletList().run();
+			}
+		},
+		{
+			label: "Ordered List",
+			icon: ListTodoIcon,
+			isActive: () => editor?.isActive('orderedList') || false,
+			onClick: () => {
+				editor?.chain().focus().toggleOrderedList().run();
+			}
+		}
+	];
+	return (
+		<DropdownMenu>
+			<DropdownMenuTrigger asChild>
+				<button
+					type="button"
+					className={cn(
+						"h-7 w-7 shrink-0 flex flex-col items-center justify-center rounded-sm hover:bg-neutral-200/80 px-1.5"
+					)}>
+					<ListIcon className="size-4" />
+				</button>
+			</DropdownMenuTrigger>
+			<DropdownMenuContent className="p-2.5">
+				{lists.map(({ label, icon: Icon, onClick, isActive }) => (
+					<button
+						className={cn(
+							"flex items-center gap-x-2 px-2 py-1 rounded-sm hover:bg-neutral-200/80",
+							isActive() && "bg-neutral-200/80"
+						)}
+						key={label}
+						onClick={onClick}
+					>
+						<Icon className="size-4 mr-2" />
+						<span className="text-sm">{label}</span>
+					</button>
 				))}
 			</DropdownMenuContent>
 		</DropdownMenu>
@@ -489,6 +541,7 @@ export default function Toolbar() {
 			<LinkButton />
 			<ImageButton />
 			<AlignButton />
+			<ListButton />
 	</div>
   )
 }

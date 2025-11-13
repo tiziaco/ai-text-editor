@@ -44,10 +44,6 @@ export default function Navbar() {
 									<FolderOpen className="mr-2 h-4 w-4" />
 									Open
 								</MenubarItem>
-								<MenubarItem>
-									<Save className="mr-2 h-4 w-4" />
-									Save
-								</MenubarItem>
 								<MenubarSeparator />
 								<MenubarItem>
 									<Share2 className="mr-2 h-4 w-4" />

@@ -144,13 +144,11 @@ function LineHeightButton() {
 
 	const lineHeights = [
 		{ label: "Default", value: "normal" },
-		{ label: "Single", value: "1" },
+		{ label: "Single", value: "1.0" },
 		{ label: "1.15", value: "1.15" },
 		{ label: "1.5", value: "1.5" },
-		{ label: "Double", value: "2" },
+		{ label: "Double", value: "2.0" },
 	];
-
-	const currentLineHeight = editor?.getAttributes('textStyle')?.lineHeight || 'normal';
 		
 	return (
 		<DropdownMenu>
@@ -168,10 +166,10 @@ function LineHeightButton() {
 					<button
 						className={cn(
 							"flex w-full items-center gap-x-2 px-2 py-1 rounded-sm hover:bg-neutral-200/80",
-							editor?.getAttributes('textStyle')?.lineHeight === value && "bg-neutral-200/80"
+							editor?.isActive('textStyle', { lineHeight: value }) && "bg-neutral-200/80"
 						)}
 						key={value}
-						onClick={() => editor?.chain().focus().setLineHeight(value).run()}
+						onClick={() => editor?.chain().focus().toggleTextStyle({ lineHeight: value }).run()}
 					>
 						{label}
 					</button>

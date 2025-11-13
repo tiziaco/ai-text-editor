@@ -122,6 +122,9 @@
 }
 
 .tiptap {
+  /* Line height - set to 1 to allow inline line-height styles to work */
+  line-height: 1;
+
   /* Link styles */
   a {
     @apply text-blue-600;
@@ -212,7 +215,6 @@
   h4,
   h5,
   h6 {
-    line-height: 1.1;
     margin-top: 2.5rem;
     text-wrap: pretty;
   }

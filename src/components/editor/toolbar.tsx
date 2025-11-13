@@ -3,7 +3,7 @@
 import { Fragment, useState } from 'react';
 import { cn } from '@/lib/utils';
 import { useEditorStore } from '@/store/use-editor-store';
-import { AlignCenterIcon, AlignJustifyIcon, AlignLeft, AlignLeftIcon, AlignRightIcon, BoldIcon, ChevronDownIcon, HighlighterIcon, ImageIcon, ItalicIcon, Link2Icon, ListIcon, ListTodoIcon, LucideIcon, MessageSquarePlusIcon, PrinterIcon, Redo2Icon, RemoveFormattingIcon, SearchIcon, SpellCheckIcon, StrikethroughIcon, UnderlineIcon, Undo2Icon, UploadIcon } from 'lucide-react';
+import { AlignCenterIcon, AlignJustifyIcon, AlignLeft, AlignLeftIcon, AlignRightIcon, BoldIcon, ChevronDownIcon, HighlighterIcon, ImageIcon, ItalicIcon, Link2Icon, ListIcon, ListTodoIcon, LucideIcon, MessageSquarePlusIcon, MinusIcon, PlusIcon, PrinterIcon, Redo2Icon, RemoveFormattingIcon, SearchIcon, SpellCheckIcon, StrikethroughIcon, UnderlineIcon, Undo2Icon, UploadIcon } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import {
@@ -37,6 +37,105 @@ function ToolbarButtonComponent({ onClick, isActive, icon: Icon }: ToolbarButton
 		<Icon className="size-4" />
 	</button>
   )
+}
+
+function FontSizeButton() {
+	const { editor } = useEditorStore();
+
+	const currentFontSize = editor?.getAttributes("textStyle").fontSize
+		? editor?.getAttributes("textStyle").fontSize.replace("px", "")
+		: "16";
+	
+	const [fontSize, setFontSize] = useState(currentFontSize); 
+	const [inputValue, setInputValue] = useState(fontSize);
+	const [isEditing, setIsEditing] = useState(false);
+
+	const updateFontSize = (size: string) => {
+		const numericSize = parseInt(size, 10);
+		if (!isNaN(numericSize) && numericSize > 0) {
+			editor?.chain().focus().setFontSize(numericSize + "px").run();
+			setFontSize(size);
+			setInputValue(size);
+			setIsEditing(false);
+		}
+	};
+
+	const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+		setInputValue(e.target.value);
+	};
+	
+	const handleInputBlur = () => {
+		updateFontSize(inputValue);
+	};
+
+	const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+		if (e.key === "Enter") {
+			e.preventDefault();
+			updateFontSize(inputValue);
+			editor?.commands.focus();
+		} else if (e.key === "Escape") {
+			e.preventDefault();
+			setInputValue(fontSize);
+			setIsEditing(false);
+			editor?.commands.focus();
+		}
+	};
+
+	const increment = () => {
+		const newSize = parseInt(fontSize) + 1;
+		updateFontSize(newSize.toString());
+	};
+
+	const decrement = () => {
+		const newSize = parseInt(fontSize) - 1;
+		if (newSize > 0) {
+			updateFontSize(newSize.toString());
+		}
+	};
+
+	return (
+		<div className='flex items-center gap-x-0.5'>
+			<button
+				type="button"
+				onClick={decrement}
+				className={cn(
+					"h-7 w-7 shrink-0 flex items-center justify-center rounded-sm hover:bg-neutral-200/80"
+				)}>
+				<MinusIcon className="size-4" />
+			</button>
+			{isEditing ? (
+				<input
+					type="text"
+					value={inputValue}
+					onChange={handleInputChange}
+					onBlur={handleInputBlur}
+					onKeyDown={handleKeyDown}
+					autoFocus
+					className="h-7 w-10 text-sm text-center rounded-sm border border-neutral-400 px-1 bg-transparent focus:outline-none focus:ring-0"
+				/>
+			) : (
+				<button
+					type="button"
+					onClick={() => {
+						setIsEditing(true);
+						setFontSize(currentFontSize); 
+					}}
+					className={cn(
+						"h-7 w-10 text-sm text-center shrink-0 border border-neutral-400 rounded-sm bg-transparent cursor-text"
+					)}>
+					{currentFontSize}
+				</button>
+			)}
+			<button
+				type="button"
+				onClick={increment}
+				className={cn(
+					"h-7 w-7 shrink-0 flex items-center justify-center rounded-sm hover:bg-neutral-200/80"
+				)}>
+				<PlusIcon className="size-4" />
+			</button>
+		</div>
+	);
 }
 
 function AlignButton() {
@@ -540,6 +639,7 @@ export default function Toolbar() {
 			))}
 			<FontFamilyButton />
 			<HeadingLevelButton />
+			<FontSizeButton />
 			<TextColorButton />
 			<HighlightColorButton />
 			<LinkButton />

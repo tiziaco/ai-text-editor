@@ -111,7 +111,11 @@ export default function Editor() {
 			Image.configure({ allowBase64: true }),
 			ImageResize,
 			TableKit,
-			TextStyleKit,
+			TextStyleKit.configure({
+				lineHeight: {
+					types: ['textStyle'],
+				},
+			}),
 			Higlight.configure({
 				multicolor: true,
 			}),

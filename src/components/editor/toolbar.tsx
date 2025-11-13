@@ -3,7 +3,7 @@
 import { Fragment, useState } from 'react';
 import { cn } from '@/lib/utils';
 import { useEditorStore } from '@/store/use-editor-store';
-import { AlignCenterIcon, AlignJustifyIcon, AlignLeft, AlignLeftIcon, AlignRightIcon, BoldIcon, ChevronDownIcon, HighlighterIcon, ImageIcon, ItalicIcon, Link2Icon, ListIcon, ListTodoIcon, LucideIcon, MessageSquarePlusIcon, MinusIcon, PlusIcon, PrinterIcon, Redo2Icon, RemoveFormattingIcon, SearchIcon, SpellCheckIcon, StrikethroughIcon, UnderlineIcon, Undo2Icon, UploadIcon } from 'lucide-react';
+import { AlignCenterIcon, AlignJustifyIcon, AlignLeft, AlignLeftIcon, AlignRightIcon, BoldIcon, ChevronDownIcon, HighlighterIcon, ImageIcon, ItalicIcon, Link2Icon, ListCollapseIcon, ListIcon, ListTodoIcon, LucideIcon, MessageSquarePlusIcon, MinusIcon, PlusIcon, PrinterIcon, Redo2Icon, RemoveFormattingIcon, SearchIcon, SpellCheckIcon, StrikethroughIcon, UnderlineIcon, Undo2Icon, UploadIcon } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import {
@@ -137,6 +137,48 @@ function FontSizeButton() {
 		</div>
 	);
 }
+
+
+function LineHeightButton() {
+	const { editor } = useEditorStore();
+
+	const lineHeights = [
+		{ label: "Default", value: "normal" },
+		{ label: "Single", value: "1" },
+		{ label: "1.15", value: "1.15" },
+		{ label: "1.5", value: "1.5" },
+		{ label: "Double", value: "2" },
+	];
+		
+	return (
+		<DropdownMenu>
+			<DropdownMenuTrigger asChild>
+				<button
+					type="button"
+					className={cn(
+						"h-7 w-7 shrink-0 flex flex-col items-center justify-center rounded-sm hover:bg-neutral-200/80 px-1.5"
+					)}>
+					<ListCollapseIcon className="size-4" />
+				</button>
+			</DropdownMenuTrigger>
+			<DropdownMenuContent className="p-2.5">
+				{lineHeights.map(({ label, value }) => (
+					<button
+						className={cn(
+							"flex w-full items-center gap-x-2 px-2 py-1 rounded-sm hover:bg-neutral-200/80",
+							editor?.isActive({ paragraph: { lineHeight: value } }) && "bg-neutral-200/80"
+						)}
+						key={value}
+						onClick={() => editor?.chain().focus().setLineHeight(value).run()}
+					>
+						{label}
+					</button>
+				))}
+			</DropdownMenuContent>
+		</DropdownMenu>
+	);
+}
+
 
 function AlignButton() {
 	const { editor } = useEditorStore();
@@ -646,6 +688,7 @@ export default function Toolbar() {
 			<ImageButton />
 			<AlignButton />
 			<ListButton />
+			<LineHeightButton />
 	</div>
   )
 }

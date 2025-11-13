@@ -1,4 +1,5 @@
 import Editor from "@/components/editor/editor"
+import Navbar from "@/components/editor/navbar";
 import Toolbar from "@/components/editor/toolbar";
 
 interface DocumentIdPageProps {
@@ -14,7 +15,7 @@ export default async function DocumentIdPage({ params }: DocumentIdPageProps) {
 
   return (
     <div>
-      Document Id: {documentId}
+      <Navbar />
       <Toolbar />
       <Editor />
     </div>

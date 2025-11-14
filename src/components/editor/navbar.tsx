@@ -1,3 +1,5 @@
+"use client"
+
 import Image from "next/image"
 import Link from "next/link"
 import DocumentInput from "./document-input"
@@ -15,11 +17,21 @@ MenubarSubTrigger,
 MenubarTrigger,
 } from "@/components/ui/menubar"
 import {
+	FileIcon,
+	FileJsonIcon,
+	FilePenIcon,
 	FilePlus,
+	FileTextIcon,
 	FolderOpen,
+	Menu,
+	PrinterIcon,
+	Redo2Icon,
 	Save,
 	Share2,
+	TrashIcon,
+	Undo2Icon,
 } from "lucide-react"
+import { BsFilePdf, BsFiletypeHtml } from "react-icons/bs"
 
 export default function Navbar() {
   return (
@@ -34,8 +46,10 @@ export default function Navbar() {
 				<div className="flex">
 					<Menubar className="border-none bg-transparent shadow-none h-auto p-0">
 						<MenubarMenu>
-							<MenubarTrigger>File</MenubarTrigger>
-							<MenubarContent>
+							<MenubarTrigger className="text-sm font-normal py-0.5 px-[7px] rounded-sm hover:bg-muted h-auto">
+								File
+							</MenubarTrigger>
+							<MenubarContent className="print:hidden">
 								<MenubarItem>
 									<FilePlus className="mr-2 h-4 w-4" />
 									New
@@ -44,12 +58,70 @@ export default function Navbar() {
 									<FolderOpen className="mr-2 h-4 w-4" />
 									Open
 								</MenubarItem>
-								<MenubarSeparator />
 								<MenubarItem>
-									<Share2 className="mr-2 h-4 w-4" />
-									Export
+									<FilePenIcon className="mr-2 h-4 w-4" />
+									Rename
+								</MenubarItem>
+								<MenubarItem>
+									<TrashIcon className="mr-2 h-4 w-4" />
+									Remove
+								</MenubarItem>
+								<MenubarSeparator />
+								<MenubarSub>
+									<MenubarSubTrigger>
+										<FileIcon className="size-4 mr-2" />
+										Save
+									</MenubarSubTrigger>
+									<MenubarSubContent>
+										<MenubarItem>
+											<FileJsonIcon className="size-4 mr-2" />
+											JSON
+										</MenubarItem>
+										<MenubarItem>
+											<BsFiletypeHtml className="size-4 mr-2" />
+											HTML
+										</MenubarItem>
+										<MenubarItem>
+											<BsFilePdf className="size-4 mr-2" />
+											PDF
+										</MenubarItem>
+										<MenubarItem>
+											<FileTextIcon className="size-4 mr-2" />
+											Text
+										</MenubarItem>
+									</MenubarSubContent>
+								</MenubarSub>
+								<MenubarSeparator />
+								<MenubarItem onClick={() => window.print() }>
+									<PrinterIcon className="size-4 mr-2" />
+										Print <MenubarShortcut>⌘P</MenubarShortcut>
 								</MenubarItem>
 							</MenubarContent>
+						</MenubarMenu>
+						<MenubarMenu>
+							<MenubarTrigger  className="text-sm font-normal py-0.5 px-[7px] rounded-sm hover:bg-muted h-auto">
+								Edit
+							</MenubarTrigger>
+							<MenubarContent className="print:hidden">
+								<MenubarItem>
+									<Undo2Icon className="size-4 mr-2" />
+									Undo <MenubarShortcut>⌘Z</MenubarShortcut>
+								</MenubarItem>
+								<MenubarItem>
+									<Redo2Icon className="size-4 mr-2" />
+									Redo <MenubarShortcut>⌘Y</MenubarShortcut>
+								</MenubarItem>
+							</MenubarContent>
+						</MenubarMenu>
+						<MenubarMenu>
+							<MenubarTrigger  className="text-sm font-normal py-0.5 px-[7px] rounded-sm hover:bg-muted h-auto">
+								Insert
+							</MenubarTrigger>
+						</MenubarMenu>
+						<MenubarMenu>
+							<MenubarTrigger  className="text-sm font-normal py-0.5 px-[7px] rounded-sm hover:bg-muted h-auto">
+								Format
+							</MenubarTrigger>
 						</MenubarMenu>
 					</Menubar>
 				</div>

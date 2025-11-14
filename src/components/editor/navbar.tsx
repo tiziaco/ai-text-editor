@@ -17,19 +17,24 @@ MenubarSubTrigger,
 MenubarTrigger,
 } from "@/components/ui/menubar"
 import {
+	BoldIcon,
 	FileIcon,
 	FileJsonIcon,
 	FilePenIcon,
 	FilePlus,
 	FileTextIcon,
 	FolderOpen,
+	ItalicIcon,
 	Menu,
 	PrinterIcon,
 	Redo2Icon,
 	Save,
 	Share2,
+	StrikethroughIcon,
 	Table,
+	TextIcon,
 	TrashIcon,
+	UnderlineIcon,
 	Undo2Icon,
 } from "lucide-react"
 import { BsFilePdf, BsFiletypeHtml } from "react-icons/bs"
@@ -146,6 +151,34 @@ export default function Navbar() {
 							<MenubarTrigger  className="text-sm font-normal py-0.5 px-[7px] rounded-sm hover:bg-muted h-auto">
 								Format
 							</MenubarTrigger>
+
+							<MenubarContent>
+								<MenubarSub>
+									<MenubarSubTrigger>
+										<TextIcon className="size-4 mr-2" />
+										Text
+									</MenubarSubTrigger>
+									<MenubarSubContent>
+										<MenubarItem>
+											<BoldIcon className="size-4 mr-2" />
+											Bold <MenubarShortcut>⌘B</MenubarShortcut>
+										</MenubarItem>
+										<MenubarItem>
+											<ItalicIcon className="size-4 mr-2" />
+											Italic <MenubarShortcut>⌘I</MenubarShortcut>
+										</MenubarItem>
+										<MenubarItem>
+											<UnderlineIcon className="size-4 mr-2" />
+											Underline <MenubarShortcut>⌘U</MenubarShortcut>
+										</MenubarItem>
+										<MenubarItem>
+											<StrikethroughIcon className="size-4 mr-2" />
+											<span>Strikethrough&nbsp; &nbsp;</span><MenubarShortcut>⌘S</MenubarShortcut>
+										</MenubarItem>
+									</MenubarSubContent>
+								</MenubarSub>
+							</MenubarContent>
+
 						</MenubarMenu>
 					</Menubar>
 				</div>

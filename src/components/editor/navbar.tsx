@@ -28,6 +28,7 @@ import {
 	Redo2Icon,
 	Save,
 	Share2,
+	Table,
 	TrashIcon,
 	Undo2Icon,
 } from "lucide-react"
@@ -117,6 +118,29 @@ export default function Navbar() {
 							<MenubarTrigger  className="text-sm font-normal py-0.5 px-[7px] rounded-sm hover:bg-muted h-auto">
 								Insert
 							</MenubarTrigger>
+							<MenubarContent>
+								<MenubarSub>
+									<MenubarSubTrigger>
+										<Table className="size-4 mr-2" />
+										Table
+									</MenubarSubTrigger>
+									<MenubarSubContent>
+										<MenubarItem>
+											1 x 1
+										</MenubarItem>
+										<MenubarItem>
+											1 x 2
+										</MenubarItem>
+										<MenubarItem>
+											2 x 1
+										</MenubarItem>
+										<MenubarItem>
+											2 x 2
+										</MenubarItem>
+									</MenubarSubContent>
+								</MenubarSub>
+							</MenubarContent>
+
 						</MenubarMenu>
 						<MenubarMenu>
 							<MenubarTrigger  className="text-sm font-normal py-0.5 px-[7px] rounded-sm hover:bg-muted h-auto">

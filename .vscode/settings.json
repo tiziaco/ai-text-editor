@@ -1,0 +1,25 @@
+{
+	"editor.tabSize": 2,
+	"editor.insertSpaces": false,
+	"editor.detectIndentation": false,
+	"[javascript]": {
+		"editor.tabSize": 2,
+		"editor.insertSpaces": false
+	},
+	"[javascriptreact]": {
+		"editor.tabSize": 2,
+		"editor.insertSpaces": false
+	},
+	"[typescript]": {
+		"editor.tabSize": 2,
+		"editor.insertSpaces": false
+	},
+	"[typescriptreact]": {
+		"editor.tabSize": 2,
+		"editor.insertSpaces": false
+	},
+	"[json]": {
+		"editor.tabSize": 2,
+		"editor.insertSpaces": false
+	}
+}

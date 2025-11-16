@@ -1,4 +1,5 @@
 import Navbar from "@/components/home/navbar";
+import TemplateGallery from "@/components/home/template-gallery";
 
 export default function Home() {
 	return (
@@ -7,7 +8,7 @@ export default function Home() {
 				<Navbar />
 			</div>
 			<main className="mt-16">
-				<p className="text-2xl text-zinc-600 dark:text-zinc-400">Welcome to the AI Text Editor</p>
+				<TemplateGallery />
 			</main>
 		</div>
 	);

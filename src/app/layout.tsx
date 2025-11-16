@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import { NuqsAdapter } from "nuqs/adapters/next/app";
 
 import "@/styles/globals.css";
 
@@ -24,7 +25,9 @@ export default function RootLayout({
       <body
         className={`${InterFont.variable} antialiased`}
       >
-        {children}
+        <NuqsAdapter>
+					{children}
+				</NuqsAdapter>
       </body>
     </html>
   );

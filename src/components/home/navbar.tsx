@@ -1,5 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
+import { Suspense } from "react";
+import SearchInput from "./search-input";
 
 export default function Navbar() {
 	return (
@@ -15,6 +17,10 @@ export default function Navbar() {
 				</Link>
 				<h3 className="text-xl font-semibold">AI Text Editor</h3>
 			</div>
+			<Suspense fallback={<div className="flex-1" />}>
+				<SearchInput />
+			</Suspense>
+			<div/>
 		</nav>
 	);
 }

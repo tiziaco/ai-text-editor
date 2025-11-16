@@ -50,6 +50,38 @@ export default function Navbar() {
 		editor.chain().focus().insertTable({rows, cols, withHeaderRow: false}).run()
 	}
 
+	const onDownload = (blob: Blob, fileName: string) => {
+		const url = window.URL.createObjectURL(blob);
+		const a = document.createElement('a');
+		// a.style.display = 'none';
+		a.href = url;
+		a.download = fileName;
+		// document.body.appendChild(a);
+		a.click();
+		window.URL.revokeObjectURL(url);
+	}
+
+	const onSaveJSON = () => {
+		if (!editor) return;
+		const json = editor.getJSON()
+		const blob = new Blob([JSON.stringify(json, null, 2)], { type: 'application/json' });
+		onDownload(blob, 'document.json') // TODO: use document title
+	}
+
+	const onSaveHTML = () => {
+		if (!editor) return
+		const html = editor.getHTML()
+		const blob = new Blob([html], { type: 'text/html' });
+		onDownload(blob, 'document.html')
+	}
+
+	const onSaveText = () => {
+		if (!editor) return
+		const text = editor.getText()
+		const blob = new Blob([text], { type: 'text/plain' });
+		onDownload(blob, 'document.txt')
+	}
+
   return (
 	<nav className="flex items-center justify-between">
 		<div className="flex gap-2 items-center">
@@ -89,19 +121,19 @@ export default function Navbar() {
 										Save
 									</MenubarSubTrigger>
 									<MenubarSubContent>
-										<MenubarItem>
+										<MenubarItem onClick={onSaveJSON}>
 											<FileJsonIcon className="size-4 mr-2" />
 											JSON
 										</MenubarItem>
-										<MenubarItem>
+										<MenubarItem onClick={onSaveHTML}>
 											<BsFiletypeHtml className="size-4 mr-2" />
 											HTML
 										</MenubarItem>
-										<MenubarItem>
+										<MenubarItem onClick={() => window.print()}>
 											<BsFilePdf className="size-4 mr-2" />
 											PDF
 										</MenubarItem>
-										<MenubarItem>
+										<MenubarItem onClick={onSaveText}>
 											<FileTextIcon className="size-4 mr-2" />
 											Text
 										</MenubarItem>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
+import { ConvexClientProvider } from "@/providers/convex-client-provider";
 
 import "@/styles/globals.css";
 
@@ -26,7 +27,9 @@ export default function RootLayout({
         className={`${InterFont.variable} antialiased`}
       >
         <NuqsAdapter>
-					{children}
+					<ConvexClientProvider>
+						{children}
+					</ConvexClientProvider>
 				</NuqsAdapter>
       </body>
     </html>

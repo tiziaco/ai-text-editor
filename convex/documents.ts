@@ -12,19 +12,20 @@ export const create = mutation({
 		title: v.optional(v.string()),
 		initialContent: v.optional(v.string()),
 	},
+
 	handler: async (ctx, args) => {
 		const user = await ctx.auth.getUserIdentity();
+
 		if (!user) {
 			throw new ConvexError("Unauthorized");
 		}
-		if (typeof user.userId !== "string") {
-			throw new ConvexError("Invalid user id");
-		}
+
 		const documentId = await ctx.db.insert("documents", {
 			title: args.title ?? "Untitled Document",
-			ownerId: user.userId,
+			ownerId: user.subject,
 			initialContent: args.initialContent,
 		});
+
 		return documentId;
 	},
 });

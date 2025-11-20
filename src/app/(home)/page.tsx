@@ -2,13 +2,14 @@
 
 import Navbar from "@/components/home/navbar";
 import TemplateGallery from "@/components/home/template-gallery";
-import { useQuery } from "convex/react";
+import { usePaginatedQuery, useQuery } from "convex/react";
 import { api } from "../../../convex/_generated/api";
+import DocumentsTable from "@/components/home/documents-table";
 
 export default function Home() {
-	const documents = useQuery(api.documents.get);
+	const { results, status, loadMore} = usePaginatedQuery(api.documents.get, {}, {initialNumItems: 10});
 
-	if (documents === undefined) {
+	if (results === undefined) {
 		return <div>Loading...</div>;
 	}
 	
@@ -19,9 +20,11 @@ export default function Home() {
 			</div>
 			<main className="mt-16">
 				<TemplateGallery />
-				{documents && documents.map((doc) => (
-					<div key={doc._id.toString()}>{doc.title}</div>
-				))}
+				<DocumentsTable
+					documents={results}
+					loadMore={loadMore}
+					status={status}
+				/>
 			</main>
 		</div>
 	);

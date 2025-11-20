@@ -1,5 +1,9 @@
 "use client";
 
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { useMutation } from "convex/react";
+
 import {
 	Carousel,
 	CarouselContent,
@@ -9,9 +13,25 @@ import {
 } from "@/components/ui/carousel";
 import { cn } from "@/lib/utils";
 import { templates } from "@/constants/templates";
+import { api } from "../../../convex/_generated/api";
+
 
 export default function TemplateGallery() {
-	const isCreating = false;
+	const router = useRouter();
+	const create = useMutation(api.documents.create);
+	const [isCreating, setIsCreating] = useState(false);
+
+	const onTemplateClick = async (title: string, initialContent: string) => {
+		setIsCreating(true);
+		try {
+			const documentId = await create({ title, initialContent });
+			router.push(`/documents/${documentId}`);
+		} catch (error) {
+			console.error("Failed to create document:", error);
+		} finally {
+			setIsCreating(false);
+		}
+	};
 
 	return (
 		<div className="bg-[#F1F3F4]">
@@ -27,12 +47,12 @@ export default function TemplateGallery() {
 								<div
 									className={cn(
 										"aspect-3/4 flex flex-col gap-y-2.5",
-										isCreating && "pointer-events-none opacity-50"
+										isCreating && "pointer-events-none opacity-50" 
 									)}
 								>
 									<button
 										disabled={isCreating}
-										onClick={() => {}}
+										onClick={() => onTemplateClick(template.label, "")}
 										style={{
 											backgroundImage: `url(${template.imageUrl})`,
 											backgroundSize: "cover",

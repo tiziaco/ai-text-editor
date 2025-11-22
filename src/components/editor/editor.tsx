@@ -7,7 +7,6 @@ import ImageResize from "tiptap-extension-resize-image"
 import TaskList from '@tiptap/extension-task-list'
 import TaskItem from '@tiptap/extension-task-item'
 import Higlight from '@tiptap/extension-highlight'
-import Link from '@tiptap/extension-link'
 import TextAlign from '@tiptap/extension-text-align'
 import { TableKit } from '@tiptap/extension-table'
 import { TextStyleKit } from '@tiptap/extension-text-style'
@@ -104,14 +103,16 @@ export default function Editor() {
 		},
 		extensions: [
 			liveblocks,
-			StarterKit,
+			StarterKit.configure({
+				undoRedo: false,
+				link: {
+					openOnClick: true,
+					autolink: true,
+					defaultProtocol: 'https',
+				}
+			}),
 			TextAlign.configure({
 				types: ['heading', 'paragraph'],
-			}),
-			Link.configure({ 
-				openOnClick: false,
-				autolink: true,
-				defaultProtocol: 'https',
 			}),
 			Image.configure({ allowBase64: true }),
 			ImageResize,

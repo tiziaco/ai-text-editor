@@ -1,5 +1,6 @@
 import Editor from "@/components/editor/editor"
 import Navbar from "@/components/editor/navbar";
+import { Room } from "@/components/editor/room";
 import Toolbar from "@/components/editor/toolbar";
 
 interface DocumentIdPageProps {
@@ -20,7 +21,9 @@ export default async function DocumentIdPage({ params }: DocumentIdPageProps) {
 				<Toolbar />
 			</div>
 			<div className="pt-[114px] print:pt-0">
-				<Editor />
+				<Room>
+					<Editor />
+				</Room>
 			</div>
 		</div>
 	);

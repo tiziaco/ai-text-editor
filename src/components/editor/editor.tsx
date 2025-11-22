@@ -11,11 +11,14 @@ import Link from '@tiptap/extension-link'
 import TextAlign from '@tiptap/extension-text-align'
 import { TableKit } from '@tiptap/extension-table'
 import { TextStyleKit } from '@tiptap/extension-text-style'
+import { useLiveblocksExtension } from "@liveblocks/react-tiptap";
+
 import { useEditorStore } from '@/store/use-editor-store'
 import Ruler from './ruler'
 
 export default function Editor() {
 	const { setEditor } = useEditorStore();
+	const liveblocks = useLiveblocksExtension();
 
 	const editor = useEditor({
 		onCreate({ editor }) {
@@ -100,6 +103,7 @@ export default function Editor() {
 			},
 		},
 		extensions: [
+			liveblocks,
 			StarterKit,
 			TextAlign.configure({
 				types: ['heading', 'paragraph'],
@@ -125,20 +129,21 @@ export default function Editor() {
 			}),
 			TaskList,
 		],
-		content: `<table>
-          <tbody>
-            <tr>
-              <th>Name</th>
-              <th colspan="3">Description</th>
-            </tr>
-            <tr>
-              <td>Cyndi Lauper</td>
-              <td>Singer</td>
-              <td>Songwriter</td>
-              <td>Actress</td>
-            </tr>
-          </tbody>
-        </table>`,
+		// content: 
+				// `<table>
+        //   <tbody>
+        //     <tr>
+        //       <th>Name</th>
+        //       <th colspan="3">Description</th>
+        //     </tr>
+        //     <tr>
+        //       <td>Cyndi Lauper</td>
+        //       <td>Singer</td>
+        //       <td>Songwriter</td>
+        //       <td>Actress</td>
+        //     </tr>
+        //   </tbody>
+        // </table>`,
 		// Don't render immediately on the server to avoid SSR issues
 		immediatelyRender: false,
 	})

@@ -2,9 +2,9 @@
 
 import { ReactNode } from "react";
 import {
-  LiveblocksProvider,
-  RoomProvider,
-  ClientSideSuspense,
+	LiveblocksProvider,
+	RoomProvider,
+	ClientSideSuspense,
 } from "@liveblocks/react/suspense";
 import { useParams } from "next/navigation";
 
@@ -12,13 +12,13 @@ export function Room({ children }: { children: ReactNode }) {
 	const params = useParams();
 	const documentId = params.documentId as string;
 
-  return (
-    <LiveblocksProvider publicApiKey={process.env.NEXT_PUBLIC_LIVEBLOCKS_PUBLIC_KEY!}>
-      <RoomProvider id={documentId}>
-        <ClientSideSuspense fallback={<div>Loading…</div>}>
-          {children}
-        </ClientSideSuspense>
-      </RoomProvider>
-    </LiveblocksProvider>
-  );
+	return (
+		<LiveblocksProvider publicApiKey={process.env.NEXT_PUBLIC_LIVEBLOCKS_PUBLIC_KEY!}>
+			<RoomProvider id={documentId}>
+				<ClientSideSuspense fallback={<div>Loading…</div>}>
+					{children}
+				</ClientSideSuspense>
+			</RoomProvider>
+		</LiveblocksProvider>
+	);
 }

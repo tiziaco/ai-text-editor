@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Suspense } from "react";
 import SearchInput from "./search-input";
-import { UserButton } from "@clerk/clerk-react";
+import { UserButton, OrganizationSwitcher } from "@clerk/clerk-react";
 
 export default function Navbar() {
 	return (
@@ -21,7 +21,15 @@ export default function Navbar() {
 			<Suspense fallback={<div className="flex-1" />}>
 				<SearchInput />
 			</Suspense>
-			<UserButton />
+			<div className="flex items-center gap-3 pl-6">
+				<OrganizationSwitcher
+					afterCreateOrganizationUrl="/"
+					afterLeaveOrganizationUrl="/"
+					afterSelectOrganizationUrl="/"
+					afterSelectPersonalUrl="/" 
+				/>
+				<UserButton />
+			</div>
 			<div/>
 		</nav>
 	);

@@ -11,6 +11,7 @@ import {
 	CarouselNext,
 	CarouselPrevious,
 } from "@/components/ui/carousel";
+import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { templates } from "@/constants/templates";
 import { api } from "../../../convex/_generated/api";
@@ -27,6 +28,7 @@ export default function TemplateGallery() {
 			const documentId = await create({ title, initialContent });
 			router.push(`/documents/${documentId}`);
 		} catch (error) {
+			toast.error("Failed to create document");
 			console.error("Failed to create document:", error);
 		} finally {
 			setIsCreating(false);

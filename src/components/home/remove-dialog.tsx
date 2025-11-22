@@ -3,6 +3,7 @@
 import { useMutation } from "convex/react";
 import { useState } from "react";
 
+import { toast } from "sonner";
 import {
 	AlertDialog,
 	AlertDialogAction,
@@ -33,8 +34,10 @@ export default function RemoveDialog({ documentId, children }: RemoveDialogProps
 		setIsRemoving(true);
 		try {
 			await remove({ id });
+			toast.success("Document deleted successfully");
 		} catch (error) {
 			console.error("Failed to delete document:", error);
+			toast.error("Failed to delete document");
 		} finally {
 			setIsRemoving(false);
 		}

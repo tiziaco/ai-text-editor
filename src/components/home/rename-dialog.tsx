@@ -13,6 +13,7 @@ import { Dialog,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "../ui/input";
+import { toast } from "sonner";
 
 import { api } from "../../../convex/_generated/api";
 import { Id } from "../../../convex/_generated/dataModel";
@@ -36,8 +37,10 @@ export default function RenameDialog({ documentId, initialTitle,  children }: Re
 		setIsUpdating(true);
 		try {
 			await rename({ id: documentId, newTitle: title.trim() || "Untitled" });
+			toast.success("Document renamed successfully");
 		} catch (error) {
 			console.error("Failed to rename document:", error);
+			toast.error("Failed to rename document");
 		} finally {
 			setIsUpdating(false);
 			setOpen(false);

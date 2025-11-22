@@ -5,6 +5,7 @@ import { Building2Icon, CircleUserIcon, MoreVertical } from "lucide-react";
 import { format } from "date-fns";
 import { Button } from "../ui/button";
 import DocumentMenu from "./document-menu";
+import { useRouter } from "next/navigation";
 
 
 interface DocumentRowProps {
@@ -12,13 +13,22 @@ interface DocumentRowProps {
 }
 
 export default function DocumentRow({ document }: DocumentRowProps) {
+	const router = useRouter();
+
 	const onNewTabClick = (id: string) => {
 		const url = `/documents/${id}`;
 		window.open(url, "_blank", "noopener,noreferrer");
 	}
 
+	const onRowClick = (id: string) => {
+		router.push(`/documents/${id}`);
+	}
+
 	return (
-		<TableRow className="cursor-pointer">
+		<TableRow
+			className="cursor-pointer"
+			onClick={() => onRowClick(document._id)}
+		>
 			<TableCell className="w-[50px]"> 
 				<SiGoogledocs className="size-5 fill-blue-500" />
 			</TableCell>

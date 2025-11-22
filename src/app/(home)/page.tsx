@@ -7,7 +7,7 @@ import { api } from "../../../convex/_generated/api";
 import DocumentsTable from "@/components/home/documents-table";
 
 export default function Home() {
-	const { results, status, loadMore} = usePaginatedQuery(api.documents.get, {}, {initialNumItems: 10});
+	const { results, status, loadMore} = usePaginatedQuery(api.documents.get, {}, {initialNumItems: 5});
 
 	if (results === undefined) {
 		return <div>Loading...</div>;

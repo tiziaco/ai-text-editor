@@ -1,4 +1,4 @@
-import { ExternalLinkIcon, MoreVertical, TrashIcon } from "lucide-react";
+import { EditIcon, ExternalLinkIcon, MoreVertical, TrashIcon } from "lucide-react";
 import { Id } from "../../../convex/_generated/dataModel";
 import { Button } from "../ui/button";
 
@@ -9,6 +9,7 @@ import {
 	DropdownMenuTrigger,
 } from "../ui/dropdown-menu";
 import RemoveDialog from "./remove-dialog";
+import RenameDialog from "./rename-dialog";
 
 
 interface DocumentMenuProps {
@@ -26,6 +27,15 @@ export default function DocumentMenu({ documentId, title, onNewTab }: DocumentMe
 				</Button>
 			</DropdownMenuTrigger>
 			<DropdownMenuContent>
+				<RenameDialog documentId={documentId} initialTitle={title}>
+					<DropdownMenuItem 
+						onSelect={(e) => e.preventDefault()}
+						onClick={(e) => e.stopPropagation()}
+					>
+						<EditIcon className="size-4 mr-2" />
+						Rename
+					</DropdownMenuItem>
+				</RenameDialog>
 				<RemoveDialog documentId={documentId}>
 					<DropdownMenuItem 
 						onSelect={(e) => e.preventDefault()}

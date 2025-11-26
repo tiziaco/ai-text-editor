@@ -1,11 +1,14 @@
-import Editor from "@/components/editor/editor"
-import Navbar from "@/components/editor/navbar";
-import { Room } from "@/components/editor/room";
-import Toolbar from "@/components/editor/toolbar";
+import { auth } from "@clerk/nextjs/server";
+import { preloadQuery } from "convex/nextjs";
+
+import { Document } from "@/components/editor/document";
+
+import { Id } from "../../../../convex/_generated/dataModel";
+import { api } from "../../../../convex/_generated/api";
 
 interface DocumentIdPageProps {
 	params: Promise<{
-		documentId: string;
+		documentId: Id<"documents">;
 	}>;
 	// optional:
 	// searchParams?: { [key: string]: string | string[] | undefined };
@@ -14,17 +17,20 @@ interface DocumentIdPageProps {
 export default async function DocumentIdPage({ params }: DocumentIdPageProps) {
 	const { documentId } = await params;
 
+	const { getToken } = await auth();
+	const token = await getToken({ template: "convex" }) ?? undefined;
+
+	if (!token) {
+		throw new Error("User is not authenticated");
+	}
+
+	const preloadedDocument = await preloadQuery(
+		api.documents.getById,
+		{ id: documentId },
+		{ token }
+	);
+
 	return (
-		<Room>
-			<div className="min-h-screen bg-[#fafbfd]">
-				<div className="flex flex-col px-4 pt-2 gap-y-2 fixed top-0 left-0 right-0 z-10 bg-[#fafbfd] print:hidden">
-					<Navbar />
-					<Toolbar />
-				</div>
-				<div className="pt-[114px] print:pt-0">
-					<Editor />
-				</div>
-			</div>
-		</Room>
+		<Document preloadedDocument={preloadedDocument} />
 	);
 }

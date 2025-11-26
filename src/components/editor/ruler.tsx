@@ -2,12 +2,28 @@
 
 import { useRef, useState, MouseEvent } from 'react'
 import { FaCaretDown } from 'react-icons/fa'
+import { useStorage, useMutation } from '@liveblocks/react'
 
 const markers = Array.from({ length: 83 }, (_, i) => i)
 
 export default function Ruler() {
-	const [leftMargin, setLeftMargin] = useState<number>(56)
-	const [rightMargin, setRightMargin] = useState<number>(56)
+	const leftMargin = useStorage((root) => root.leftMargin) ?? 56;
+	const rightMargin = useStorage((root) => root.rightMargin) ?? 56;
+
+	const setLeftMargin = useMutation(
+		({storage}, newLeftMargin: number) => {
+			storage.set("leftMargin", newLeftMargin);
+		}, [],
+	);
+
+	const setRightMargin = useMutation(
+		({storage}, newRightMargin: number) => {
+			storage.set("rightMargin", newRightMargin);
+		}, [],
+	);
+
+	// const [leftMargin, setLeftMargin] = useState<number>(56)
+	// const [rightMargin, setRightMargin] = useState<number>(56)
 
 	const [isDraggingLeft, setIsDraggingLeft] = useState<boolean>(false)
 	const [isDraggingRight, setIsDraggingRight] = useState<boolean>(false)
@@ -32,7 +48,7 @@ export default function Ruler() {
 				if (isDraggingLeft) {
 					const maxLeftPosition = 816 - rightMargin - 100; // Ensure at least 100px gap
 					const newLeftPosition = Math.min(rawPosition, maxLeftPosition);
-					setLeftMargin(newLeftPosition); // TODO: make collaborative
+					setLeftMargin(newLeftPosition);
 				} else if (isDraggingRight) {
 					const maxRightPosition = 816 - (leftMargin + 100);
 					const newRightPosition = Math.max(816 - rawPosition, 0);

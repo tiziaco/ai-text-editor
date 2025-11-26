@@ -12,11 +12,15 @@ import { TableKit } from '@tiptap/extension-table'
 import { TextStyleKit } from '@tiptap/extension-text-style'
 import { useLiveblocksExtension } from "@liveblocks/react-tiptap";
 
+import { useStorage } from '@liveblocks/react/suspense'
 import { useEditorStore } from '@/store/use-editor-store'
 import Ruler from './ruler'
 import { Threads } from './threads'
 
 export default function Editor() {
+	const leftMargin = useStorage((root) => root.leftMargin);
+	const rightMargin = useStorage((root) => root.rightMargin);
+
 	const { setEditor } = useEditorStore();
 	const liveblocks = useLiveblocksExtension();
 
@@ -47,7 +51,7 @@ export default function Editor() {
 		},
 		editorProps: {
 			attributes: {
-				style: "padding-left: 56px; padding-right: 56px;",
+				style: `padding-left: ${leftMargin ?? 56}px; padding-right: ${rightMargin ?? 56}px;`,
 				class: "focus:outline-none print:border-0 bg-white border border-[#C7C7C7] flex flex-col min-h-[1054px] w-[816px] p-8 cursor-text",
 			},
 			handlePaste: (view, event: ClipboardEvent) => {

@@ -77,7 +77,10 @@ export function Room({ children }: { children: ReactNode }) {
 				}));
 			}}
 		>
-			<RoomProvider id={documentId}>
+			<RoomProvider
+				id={documentId}
+				initialStorage={{leftMargin: 56, rightMargin: 56}}
+			>
 				<ClientSideSuspense fallback={<FullscreenLoader label="Loading document..."/>}>
 					{children}
 				</ClientSideSuspense>

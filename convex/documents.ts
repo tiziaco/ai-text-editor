@@ -80,6 +80,9 @@ export const removeById = mutation ({
 			throw new ConvexError("Unauthorized");
 		}
 
+		// TODO: Allow organization admins to delete documents owned by organization members
+		// Use same pattern as in renameById, if needed
+
 		const document = await ctx.db.get(args.id);
 		if (!document) {
 			throw new ConvexError("Document not found");
@@ -100,14 +103,31 @@ export const renameById = mutation ({
 			throw new ConvexError("Unauthorized");
 		}
 
+		const organizationId = (user.organization_id ?? undefined) as string | undefined;
+
 		const document = await ctx.db.get(args.id);
 		if (!document) {
 			throw new ConvexError("Document not found");
 		}
 
-		if (document.ownerId !== user.subject) {
+		const isOwner = document.ownerId === user.subject;
+		const isOrganizationMember = !!(document.organizationId && document.organizationId === organizationId);
+
+		if (!isOwner && !isOrganizationMember) {
 			throw new ConvexError("Forbidden");
 		}
 		await ctx.db.patch(args.id, { title: args.newTitle });
 	},
+});
+
+export const getById = query({
+	args: { id: v.id("documents") },
+	handler: async (ctx, args) => {
+
+		const document = await ctx.db.get(args.id);
+		if (!document) {
+			throw new ConvexError("Document not found");
+		}
+		return document;
+	}
 });

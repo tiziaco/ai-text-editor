@@ -10,6 +10,11 @@ const liveblocks = new Liveblocks({
 
 export async function POST(request: Request) {
 	const { sessionClaims } = await auth();
+	if (!sessionClaims) {
+		return new Response("Unauthorized", { status: 401 });
+	}
+	const organizationId = (sessionClaims.o as { id?: string })?.id;
+
 
 	const user = await currentUser();
 	if (!user) {
@@ -21,8 +26,9 @@ export async function POST(request: Request) {
 	if (!document) {
 		return new Response("Document not found", { status: 404 });
 	}
+
 	const isOwner = document.ownerId === user.id;
-	const isOrganizationMember = !!(document.organizationId && document.organizationId === sessionClaims?.org_id);
+	const isOrganizationMember = !!(document.organizationId && document.organizationId === organizationId);
 
 	if (!isOwner && !isOrganizationMember) {
 		return new Response("Forbidden", { status: 403 });
@@ -30,7 +36,7 @@ export async function POST(request: Request) {
 
 	const session = liveblocks.prepareSession(user.id, {
 		userInfo: {
-			name: user.firstName,
+			name: user.firstName ?? user.primaryEmailAddress?.emailAddress ?? "Unknown User",
 			avatar: user.imageUrl,
 		},
 	});

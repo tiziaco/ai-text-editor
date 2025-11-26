@@ -25,12 +25,9 @@ import {
 	FileTextIcon,
 	FolderOpen,
 	ItalicIcon,
-	Menu,
 	PrinterIcon,
 	Redo2Icon,
 	RemoveFormattingIcon,
-	Save,
-	Share2,
 	StrikethroughIcon,
 	Table,
 	TextIcon,
@@ -44,8 +41,14 @@ import { OrganizationSwitcher, UserButton } from "@clerk/nextjs"
 import { Avatars } from "./avatars"
 import { Inbox } from "./inbox"
 
+import { Doc } from "../../../convex/_generated/dataModel";
 
-export default function Navbar() {
+interface NavbarProps {
+	data: Doc<"documents">;
+}
+
+
+export default function Navbar({ data }: NavbarProps) {
 	const { editor } = useEditorStore()
 
 	const insertTable = ({rows, cols}: {rows: number, cols: number}) => {
@@ -68,21 +71,21 @@ export default function Navbar() {
 		if (!editor) return;
 		const json = editor.getJSON()
 		const blob = new Blob([JSON.stringify(json, null, 2)], { type: 'application/json' });
-		onDownload(blob, 'document.json') // TODO: use document title
+		onDownload(blob, `${data.title}.json`)
 	}
 
 	const onSaveHTML = () => {
 		if (!editor) return
 		const html = editor.getHTML()
 		const blob = new Blob([html], { type: 'text/html' });
-		onDownload(blob, 'document.html')
+		onDownload(blob, `${data.title}.html`)
 	}
 
 	const onSaveText = () => {
 		if (!editor) return
 		const text = editor.getText()
 		const blob = new Blob([text], { type: 'text/plain' });
-		onDownload(blob, 'document.txt')
+		onDownload(blob, `${data.title}.txt`)
 	}
 
   return (
@@ -93,6 +96,8 @@ export default function Navbar() {
 			</Link>
 			<div className="flex flex-col">
 				<DocumentInput
+					id={data._id}
+					title={data.title}
 				/>
 				<div className="flex">
 					<Menubar className="border-none bg-transparent shadow-none h-auto p-0">

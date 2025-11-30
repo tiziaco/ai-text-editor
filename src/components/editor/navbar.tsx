@@ -2,7 +2,13 @@
 
 import Image from "next/image"
 import Link from "next/link"
+import { useRouter } from "next/navigation"
 import DocumentInput from "./document-input"
+import { Avatars } from "./avatars"
+import { Inbox } from "./inbox"
+
+import RemoveDialog from "@/components/home/remove-dialog"; 
+import RenameDialog from "@/components/home/rename-dialog";
 
 import {
 Menubar,
@@ -36,12 +42,15 @@ import {
 	Undo2Icon,
 } from "lucide-react"
 import { BsFilePdf, BsFiletypeHtml } from "react-icons/bs"
+
+import { useMutation } from "convex/react"
 import { useEditorStore } from "@/store/use-editor-store"
 import { OrganizationSwitcher, UserButton } from "@clerk/nextjs"
-import { Avatars } from "./avatars"
-import { Inbox } from "./inbox"
 
 import { Doc } from "../../../convex/_generated/dataModel";
+import { api } from "../../../convex/_generated/api"
+import { toast } from "sonner"
+
 
 interface NavbarProps {
 	data: Doc<"documents">;
@@ -49,11 +58,22 @@ interface NavbarProps {
 
 
 export default function Navbar({ data }: NavbarProps) {
+	const router = useRouter(); 
 	const { editor } = useEditorStore()
+	const mutation = useMutation(api.documents.create)
 
 	const insertTable = ({rows, cols}: {rows: number, cols: number}) => {
 		if (!editor) return
 		editor.chain().focus().insertTable({rows, cols, withHeaderRow: false}).run()
+	}
+
+	const onNewDocument = async () => {
+		try {
+			const id = await mutation({ title: "Untitled Document", initialContent: "" })
+			router.push(`/documents/${id}`)
+		} catch (error) {
+			toast.error("Something went wrong")
+		}
 	}
 
 	const onDownload = (blob: Blob, fileName: string) => {
@@ -106,7 +126,7 @@ export default function Navbar({ data }: NavbarProps) {
 								File
 							</MenubarTrigger>
 							<MenubarContent className="print:hidden">
-								<MenubarItem>
+								<MenubarItem onClick={onNewDocument}> 
 									<FilePlus className="mr-2 h-4 w-4" />
 									New
 								</MenubarItem>
@@ -114,14 +134,24 @@ export default function Navbar({ data }: NavbarProps) {
 									<FolderOpen className="mr-2 h-4 w-4" />
 									Open
 								</MenubarItem>
-								<MenubarItem>
-									<FilePenIcon className="mr-2 h-4 w-4" />
-									Rename
-								</MenubarItem>
-								<MenubarItem>
-									<TrashIcon className="mr-2 h-4 w-4" />
-									Remove
-								</MenubarItem>
+								<RenameDialog documentId={data._id} initialTitle={data.title} >
+									<MenubarItem
+										onClick={(e) => e.stopPropagation()}
+										onSelect={(e) => e.preventDefault()}
+										>
+										<FilePenIcon className="mr-2 h-4 w-4" />
+										Rename
+									</MenubarItem>
+								</RenameDialog>
+								<RemoveDialog documentId={data._id} >
+									<MenubarItem
+										onClick={(e) => e.stopPropagation()}
+										onSelect={(e) => e.preventDefault()}
+										>
+										<TrashIcon className="mr-2 h-4 w-4" />
+										Remove
+									</MenubarItem>
+								</RemoveDialog> 
 								<MenubarSeparator />
 								<MenubarSub>
 									<MenubarSubTrigger>

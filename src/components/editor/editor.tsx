@@ -17,16 +17,28 @@ import { useEditorStore } from '@/store/use-editor-store'
 import Ruler from './ruler'
 import { Threads } from './threads'
 
-export default function Editor() {
+
+interface EditorProps {
+	initialContent?: string | undefined;
+}
+
+export default function Editor({ initialContent }: EditorProps) {
 	const leftMargin = useStorage((root) => root.leftMargin);
 	const rightMargin = useStorage((root) => root.rightMargin);
 
 	const { setEditor } = useEditorStore();
-	const liveblocks = useLiveblocksExtension();
+	const liveblocks = useLiveblocksExtension({
+		initialContent: initialContent,
+		offlineSupport_experimental: true,
+	});
 
 	const editor = useEditor({
 		onCreate({ editor }) {
 			setEditor(editor)
+			// If editor is empty and we have initialContent, set it
+			if (editor.isEmpty && initialContent) {
+				editor.commands.setContent(initialContent)
+			}
 		},
 		onDestroy() {
 			setEditor(null)

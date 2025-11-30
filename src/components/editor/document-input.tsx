@@ -1,11 +1,13 @@
 import { useMutation } from "convex/react";
 import { useRef, useState } from "react";
-import { BsCloudCheck } from "react-icons/bs"
+import { BsCloudCheck, BsCloudSlash } from "react-icons/bs"
 
 import { useDebouncedCallback } from "use-debounce";
 import { api } from "../../../convex/_generated/api";
 import { toast } from "sonner";
 import { Id } from "../../../convex/_generated/dataModel";
+import { useStatus } from "@liveblocks/react";
+import { LoaderIcon } from "lucide-react";
 
 interface DocumentInputProps {
 	id: Id<"documents">;
@@ -13,8 +15,9 @@ interface DocumentInputProps {
 }
 
 export default function DocumentInput({ id, title }: DocumentInputProps) {
+	const status = useStatus();
+
 	const [value, setValue] = useState(title);
-	const [isError, setIsError] = useState(false);
 	const [isPending, setIsPending] = useState(false);
 	const [isEditing, setIsEditing] = useState(false);
 
@@ -25,14 +28,12 @@ export default function DocumentInput({ id, title }: DocumentInputProps) {
 		if (newTitle === title)	return; 
 
 		setIsPending(true);
-		try {
+		try { 
 			await mutate({ id, newTitle });
-			setIsError(false);
 			setIsEditing(false); 
 		} catch (error) {
 			console.error("Failed to rename document:", error);
 			toast.error("Failed to rename document");
-			setIsError(true);
 		} finally {
 			setIsPending(false); 
 		}
@@ -49,6 +50,9 @@ export default function DocumentInput({ id, title }: DocumentInputProps) {
 		setValue(newValue);
 		debouncedUpdate(newValue);
 	}
+
+	const showLoader = isPending || status === "connecting" || status === "reconnecting";
+	const showError = status === "disconnected";
 
   return (
 	<div className="flex items-center gap-2">
@@ -77,9 +81,10 @@ export default function DocumentInput({ id, title }: DocumentInputProps) {
 			>
 				{title}
 			</span>
-		)}
-		
-		<BsCloudCheck />
+		)} 
+		{showError && <BsCloudSlash className="size-4" />}
+		{!showError && !showLoader && <BsCloudCheck className="size-4" />}
+		{showLoader && <LoaderIcon className="size-4 animate-spin text-muted-foreground" />}
 	</div>
   )
 }

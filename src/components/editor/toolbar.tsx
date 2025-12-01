@@ -5,6 +5,7 @@ import { cn } from '@/lib/utils';
 import { useEditorStore } from '@/store/use-editor-store';
 import { AlignCenterIcon, AlignJustifyIcon, AlignLeft, AlignLeftIcon, AlignRightIcon, BoldIcon, ChevronDownIcon, HighlighterIcon, ImageIcon, ItalicIcon, Link2Icon, ListCollapseIcon, ListIcon, ListTodoIcon, LucideIcon, MessageSquarePlusIcon, MinusIcon, PlusIcon, PrinterIcon, Redo2Icon, RemoveFormattingIcon, SearchIcon, SpellCheckIcon, StrikethroughIcon, UnderlineIcon, Undo2Icon, UploadIcon } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
+import { Tooltip, TooltipTrigger, TooltipContent } from '@/components/ui/tooltip';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import {
 	Dialog,
@@ -20,23 +21,37 @@ import { Button } from '../ui/button';
 
 
 interface ToolbarButtonProps {
-	onClick?: () => void; isActive?: boolean;
-	icon: LucideIcon;
-};
+  onClick?: () => void;
+  isActive?: boolean;
+  icon: LucideIcon;
+  tooltip?: string;
+}
 
-function ToolbarButtonComponent({ onClick, isActive, icon: Icon }: ToolbarButtonProps) {
-  return (
-	<button
-		type="button"
-		onClick={onClick}
-		className={cn(
-			"text-sm h-7 min-w-7 flex items-center justify-center rounded-sm hover:bg-neutral-200/80",
-			isActive && "bg-neutral-200/80"
-		)}
-	>
-		<Icon className="size-4" />
-	</button>
-  )
+function ToolbarButtonComponent({ onClick, isActive, icon: Icon, tooltip }: ToolbarButtonProps) {
+	const button = (
+		<button
+			type="button"
+			onClick={onClick}
+			aria-label={tooltip}
+			className={cn(
+				"text-sm h-7 min-w-7 flex items-center justify-center rounded-sm hover:bg-neutral-200/80",
+				isActive && "bg-neutral-200/80"
+			)}
+		>
+			<Icon className="size-4" />
+		</button>
+	);
+
+	if (tooltip) {
+		return (
+			<Tooltip>
+				<TooltipTrigger asChild>{button}</TooltipTrigger>
+				<TooltipContent sideOffset={4}>{tooltip}</TooltipContent>
+			</Tooltip>
+		);
+	}
+
+	return button;
 }
 
 function FontSizeButton() {
@@ -566,11 +581,13 @@ export default function Toolbar() {
 		icon: LucideIcon,
 		onClick: () => void,
 		isActive?: boolean,
+		tooltip?: string,
 	}[][] = [
 		[
 			{
 				label: "Undo",
 				icon: Undo2Icon,
+				tooltip: "Undo",
 				onClick: () => {
 					editor?.chain().focus().undo().run();
 				},
@@ -578,6 +595,7 @@ export default function Toolbar() {
 			{
 				label: "Redo",
 				icon: Redo2Icon,
+				tooltip: "Redo",
 				onClick: () => {
 					editor?.chain().focus().redo().run();
 				},
@@ -585,6 +603,7 @@ export default function Toolbar() {
 			{
 				label: "Print",
 				icon: PrinterIcon,
+				tooltip: "Print",
 				onClick: () => {
 					window.print();
 				},
@@ -669,6 +688,7 @@ export default function Toolbar() {
 						onClick={item.onClick}
 						isActive={item.isActive}
 						icon={item.icon}
+						tooltip={item.tooltip ?? item.label}
 					/>
 				))}
 

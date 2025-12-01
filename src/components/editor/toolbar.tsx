@@ -675,7 +675,7 @@ export default function Toolbar() {
 		]
 	]
   return (
-	<div className="bg-muted px-2.5 py-0.5 rounded-full min-h-[10] flex items-center gap-x-0.5 overflow-x-auto">
+	<div className="bg-muted px-2.5 py-1.5 rounded-full min-h-[10] flex items-center gap-x-0.5 overflow-x-auto">
 		{sections.map((group, index) => (
 			<Fragment key={index}>
 

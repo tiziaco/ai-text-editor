@@ -659,7 +659,7 @@ export default function Toolbar() {
 		]
 	]
   return (
-	<div className="bg-muted px-2.5 py-0.5 rounded-[3xl] min-h-[10] flex items-center gap-x-0.5 overflow-x-auto">
+	<div className="bg-muted px-2.5 py-0.5 rounded-full min-h-[10] flex items-center gap-x-0.5 overflow-x-auto">
 		{sections.map((group, index) => (
 			<Fragment key={index}>
 
@@ -673,19 +673,28 @@ export default function Toolbar() {
 				))}
 
 				{index < sections.length - 1 && (
-					<div className="mx-1 h-5">
-						<Separator orientation="vertical" className="bg-neutral-300" />
-					</div>
+					<Separator orientation="vertical" className="mx-1 bg-neutral-300 data-[orientation=vertical]:h-5" />
 					)}
 				</Fragment>
 			))}
+			<Separator orientation="vertical" className="mx-1 bg-neutral-300 data-[orientation=vertical]:h-5" />
 			<FontFamilyButton />
+
+			<Separator orientation="vertical" className="mx-1 bg-neutral-300 data-[orientation=vertical]:h-5" />
 			<HeadingLevelButton />
+
+			<Separator orientation="vertical" className="mx-1 bg-neutral-300 data-[orientation=vertical]:h-5" />
 			<FontSizeButton />
+
+			<Separator orientation="vertical" className="mx-1 bg-neutral-300 data-[orientation=vertical]:h-5" />
 			<TextColorButton />
 			<HighlightColorButton />
+
+			<Separator orientation="vertical" className="mx-1 bg-neutral-300 data-[orientation=vertical]:h-5" />
 			<LinkButton />
 			<ImageButton />
+
+			<Separator orientation="vertical" className="mx-1 bg-neutral-300 data-[orientation=vertical]:h-5" />
 			<AlignButton />
 			<ListButton />
 			<LineHeightButton />

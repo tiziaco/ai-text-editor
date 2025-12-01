@@ -3,10 +3,11 @@
 import { Fragment, useState } from 'react';
 import { cn } from '@/lib/utils';
 import { useEditorStore } from '@/store/use-editor-store';
-import { AlignCenterIcon, AlignJustifyIcon, AlignLeft, AlignLeftIcon, AlignRightIcon, BoldIcon, ChevronDownIcon, HighlighterIcon, ImageIcon, ItalicIcon, Link2Icon, ListCollapseIcon, ListIcon, ListTodoIcon, LucideIcon, MessageSquarePlusIcon, MinusIcon, PlusIcon, PrinterIcon, Redo2Icon, RemoveFormattingIcon, SearchIcon, SpellCheckIcon, StrikethroughIcon, UnderlineIcon, Undo2Icon, UploadIcon } from 'lucide-react';
+import { AlignCenterIcon, AlignJustifyIcon, AlignLeftIcon, AlignRightIcon, BoldIcon, ChevronDownIcon, HighlighterIcon, ImageIcon, ItalicIcon, Link2Icon, ListCollapseIcon, ListIcon, ListTodoIcon, LucideIcon, MessageSquarePlusIcon, MinusIcon, PlusIcon, PrinterIcon, Redo2Icon, RemoveFormattingIcon, SearchIcon, SpellCheckIcon, StrikethroughIcon, UnderlineIcon, Undo2Icon, UploadIcon } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 import { Tooltip, TooltipTrigger, TooltipContent } from '@/components/ui/tooltip';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+import { DropdownTriggerWithTooltip } from '@/components/ui/dropdown-trigger-with-tooltip';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem } from '@/components/ui/dropdown-menu';
 import {
 	Dialog,
 	DialogContent,
@@ -163,20 +164,15 @@ function LineHeightButton() {
 		
 	return (
 		<DropdownMenu>
-			<Tooltip>
-				<TooltipTrigger asChild>
-					<DropdownMenuTrigger asChild>
-						<button
-							type="button"
-							className={cn(
-								"h-7 w-7 shrink-0 flex flex-col items-center justify-center rounded-sm hover:bg-neutral-200/80 px-1.5"
-							)}>
-							<ListCollapseIcon className="size-4" />
-						</button>
-					</DropdownMenuTrigger>
-				</TooltipTrigger>
-				<TooltipContent sideOffset={2} side="bottom">Line height</TooltipContent>
-			</Tooltip>
+			<DropdownTriggerWithTooltip tooltip="Line height">
+				<button
+					type="button"
+					className={cn(
+						"h-7 w-7 shrink-0 flex flex-col items-center justify-center rounded-sm hover:bg-neutral-200/80 px-1.5"
+					)}>
+					<ListCollapseIcon className="size-4" />
+				</button>
+			</DropdownTriggerWithTooltip>
 			<DropdownMenuContent className="p-2.5">
 				{lineHeights.map(({ label, value }) => (
 					<button
@@ -207,20 +203,15 @@ function AlignButton() {
 	];
 	return (
 		<DropdownMenu>
-			<Tooltip>
-				<TooltipTrigger asChild>
-					<DropdownMenuTrigger asChild>
-						<button
-							type="button"
-							className={cn(
-								"h-7 w-7 shrink-0 flex flex-col items-center justify-center rounded-sm hover:bg-neutral-200/80 px-1.5"
-							)}>
-							<AlignLeftIcon className="size-4" />
-						</button>
-					</DropdownMenuTrigger>
-				</TooltipTrigger>
-				<TooltipContent sideOffset={2} side="bottom">Alignment</TooltipContent>
-			</Tooltip>
+			<DropdownTriggerWithTooltip tooltip="Alignment">
+				<button
+					type="button"
+					className={cn(
+						"h-7 w-7 shrink-0 flex flex-col items-center justify-center rounded-sm hover:bg-neutral-200/80 px-1.5"
+					)}>
+					<AlignLeftIcon className="size-4" />
+				</button>
+			</DropdownTriggerWithTooltip>
 			<DropdownMenuContent className="p-2.5">
 				{alignments.map(({ label, value, icon: Icon }) => (
 					<button
@@ -264,20 +255,15 @@ function ListButton() {
 	];
 	return (
 		<DropdownMenu>
-			<Tooltip>
-				<TooltipTrigger asChild>
-					<DropdownMenuTrigger asChild>
-						<button
-							type="button"
-							className={cn(
-								"h-7 w-7 shrink-0 flex flex-col items-center justify-center rounded-sm hover:bg-neutral-200/80 px-1.5"
-							)}>
-							<ListIcon className="size-4" />
-						</button>
-					</DropdownMenuTrigger>
-				</TooltipTrigger>
-				<TooltipContent sideOffset={2} side="bottom">Lists</TooltipContent>
-			</Tooltip>
+			<DropdownTriggerWithTooltip tooltip="Lists">
+				<button
+					type="button"
+					className={cn(
+						"h-7 w-7 shrink-0 flex flex-col items-center justify-center rounded-sm hover:bg-neutral-200/80 px-1.5"
+					)}>
+					<ListIcon className="size-4" />
+				</button>
+			</DropdownTriggerWithTooltip>
 			<DropdownMenuContent className="p-2.5">
 				{lists.map(({ label, icon: Icon, onClick, isActive }) => (
 					<button
@@ -333,20 +319,15 @@ function ImageButton() {
 	return (
 		<>
 			<DropdownMenu>
-				<Tooltip>
-					<TooltipTrigger asChild>
-						<DropdownMenuTrigger asChild>
-							<button
-								type="button"
-								className={cn(
-									"h-7 w-7 shrink-0 flex flex-col items-center justify-center rounded-sm hover:bg-neutral-200/80 px-1.5"
-								)}>
-								<ImageIcon className="size-4" />
-							</button>
-						</DropdownMenuTrigger>
-					</TooltipTrigger>
-					<TooltipContent sideOffset={2} side="bottom">Image</TooltipContent>
-				</Tooltip>
+				<DropdownTriggerWithTooltip tooltip="Image">
+					<button
+						type="button"
+						className={cn(
+							"h-7 w-7 shrink-0 flex flex-col items-center justify-center rounded-sm hover:bg-neutral-200/80 px-1.5"
+						)}>
+						<ImageIcon className="size-4" />
+					</button>
+				</DropdownTriggerWithTooltip>
 				<DropdownMenuContent className="p-2.5 flex flex-col items-start gap-x-2">
 					<DropdownMenuItem className="w-full" onClick={() => onUpload()}>
 						<UploadIcon className="size-4 mr-2" />
@@ -405,20 +386,15 @@ function LinkButton() {
 				setValue (editor?.getAttributes ("link").href || "");
 			}
 		}}>
-			<Tooltip>
-				<TooltipTrigger asChild>
-					<DropdownMenuTrigger asChild>
-						<button
-							type="button"
-							className={cn(
-								"h-7 w-7 shrink-0 flex flex-col items-center justify-center rounded-sm hover:bg-neutral-200/80 px-1.5"
-							)}>
-							<Link2Icon className="size-4" />
-						</button>
-					</DropdownMenuTrigger>
-				</TooltipTrigger>
-				<TooltipContent sideOffset={2} side="bottom">Link</TooltipContent>
-			</Tooltip>
+			<DropdownTriggerWithTooltip tooltip="Link">
+				<button
+					type="button"
+					className={cn(
+						"h-7 w-7 shrink-0 flex flex-col items-center justify-center rounded-sm hover:bg-neutral-200/80 px-1.5"
+					)}>
+					<Link2Icon className="size-4" />
+				</button>
+			</DropdownTriggerWithTooltip>
 			<DropdownMenuContent className="p-2.5 flex items-center gap-x-2">
 					<Input
 						type="text"
@@ -444,21 +420,16 @@ function TextColorButton() {
 	};
 	return (
 		<DropdownMenu>
-			<Tooltip>
-				<TooltipTrigger asChild>
-					<DropdownMenuTrigger asChild>
-						<button
-							type="button"
-							className={cn(
-								"h-7 w-7 shrink-0 flex flex-col items-center justify-center rounded-sm hover:bg-neutral-200/80 px-1.5"
-							)}>
-							<span className="text-sm">A</span>
-							<div className="h-0.5 w-full" style={{ backgroundColor: value }}></div>
-						</button>
-					</DropdownMenuTrigger>
-				</TooltipTrigger>
-				<TooltipContent sideOffset={2} side="bottom">Text color</TooltipContent>
-			</Tooltip>
+			<DropdownTriggerWithTooltip tooltip="Text color">
+				<button
+					type="button"
+					className={cn(
+						"h-7 w-7 shrink-0 flex flex-col items-center justify-center rounded-sm hover:bg-neutral-200/80 px-1.5"
+					)}>
+					<span className="text-sm">A</span>
+					<div className="h-0.5 w-full" style={{ backgroundColor: value }}></div>
+				</button>
+			</DropdownTriggerWithTooltip>
 			<DropdownMenuContent className="p-2.5">
 				<CirclePicker color={value} onChange={onChange} />
 			</DropdownMenuContent>
@@ -477,20 +448,15 @@ function HighlightColorButton() {
 	};
 	return (
 		<DropdownMenu>
-			<Tooltip>
-				<TooltipTrigger asChild>
-					<DropdownMenuTrigger asChild>
-						<button
-							type="button"
-							className={cn(
-								"h-7 w-7 shrink-0 flex flex-col items-center justify-center rounded-sm hover:bg-neutral-200/80 px-1.5"
-							)}>
-							<HighlighterIcon className="size-4" />
-						</button>
-					</DropdownMenuTrigger>
-				</TooltipTrigger>
-				<TooltipContent sideOffset={2} side="bottom">Highlight</TooltipContent>
-			</Tooltip>
+			<DropdownTriggerWithTooltip tooltip="Highlight">
+				<button
+					type="button"
+					className={cn(
+						"h-7 w-7 shrink-0 flex flex-col items-center justify-center rounded-sm hover:bg-neutral-200/80 px-1.5"
+					)}>
+					<HighlighterIcon className="size-4" />
+				</button>
+			</DropdownTriggerWithTooltip>
 			<DropdownMenuContent className="p-2.5">
 				<CirclePicker color={value} onChange={onChange} />
 			</DropdownMenuContent>
@@ -521,23 +487,18 @@ function HeadingLevelButton() {
 	};
 	return (
 		<DropdownMenu>
-			<Tooltip>
-				<TooltipTrigger asChild>
-					<DropdownMenuTrigger asChild>
-						<button
-							type="button"
-							className={cn(
-								"h-7 min-w-7 shrink-0 flex items-center justify-center rounded-sm hover:bg-neutral-200/80 px-1.5 overflow-hidden text-sm"
-							)}>
-							<span className="truncate">
-								{getCurrentHeading()}
-							</span>
-							<ChevronDownIcon className="ml-2 size-4 shrink-0" />
-						</button>
-					</DropdownMenuTrigger>
-				</TooltipTrigger>
-				<TooltipContent sideOffset={2} side="bottom">Heading</TooltipContent>
-			</Tooltip>
+			<DropdownTriggerWithTooltip tooltip="Heading">
+				<button
+					type="button"
+					className={cn(
+						"h-7 min-w-7 shrink-0 flex items-center justify-center rounded-sm hover:bg-neutral-200/80 px-1.5 overflow-hidden text-sm"
+					)}>
+					<span className="truncate">
+						{getCurrentHeading()}
+					</span>
+					<ChevronDownIcon className="ml-2 size-4 shrink-0" />
+				</button>
+			</DropdownTriggerWithTooltip>
 			<DropdownMenuContent className="p-1 flex flex-col gap-y-1">
 				{headings.map(({ label, value, fontSize }) => (
 					<button
@@ -577,23 +538,18 @@ function FontFamilyButton() {
 	];
 	return (
 		<DropdownMenu>
-			<Tooltip>
-				<TooltipTrigger asChild>
-					<DropdownMenuTrigger asChild>
-						<button
-							type="button"
-							className={cn(
-								"h-7 w-[120px] shrink-0 flex items-center justify-between rounded-sm hover:bg-neutral-200/80 px-1.5 overflow-hidden text-sm"
-							)}>
-							<span className="truncate">
-								{editor?.getAttributes("textStyle").fontFamily || "Arial"}
-							</span>
-							<ChevronDownIcon className="ml-2 size-4 shrink-0" />
-						</button>
-					</DropdownMenuTrigger>
-				</TooltipTrigger>
-				<TooltipContent sideOffset={2} side="bottom">Font family</TooltipContent>
-			</Tooltip>
+			<DropdownTriggerWithTooltip tooltip="Font family">
+				<button
+					type="button"
+					className={cn(
+						"h-7 w-[120px] shrink-0 flex items-center justify-between rounded-sm hover:bg-neutral-200/80 px-1.5 overflow-hidden text-sm"
+					)}>
+					<span className="truncate">
+						{editor?.getAttributes("textStyle").fontFamily || "Arial"}
+					</span>
+					<ChevronDownIcon className="ml-2 size-4 shrink-0" />
+				</button>
+			</DropdownTriggerWithTooltip>
 			<DropdownMenuContent className="p-1 flex flex-col gap-y-1">
 				{fonts.map(({ label, value }) => (
 					<button

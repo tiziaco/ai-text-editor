@@ -34,10 +34,18 @@ export async function POST(request: Request) {
 		return new Response("Forbidden", { status: 403 });
 	}
 
+	// Generate a color based on the user's name
+	const name = user.firstName ?? user.primaryEmailAddress?.emailAddress ?? "Unknown User";
+
+	const nameToNumber = name.split("").reduce((acc, char) => acc + char.charCodeAt(0), 0);
+	const hue = Math.abs(nameToNumber) % 360;
+	const color = `hsl(${hue}, 80%, 60%)`;
+
 	const session = liveblocks.prepareSession(user.id, {
 		userInfo: {
-			name: user.firstName ?? user.primaryEmailAddress?.emailAddress ?? "Unknown User",
+			name,
 			avatar: user.imageUrl,
+			color,
 		},
 	});
 	session.allow(room, session.FULL_ACCESS);

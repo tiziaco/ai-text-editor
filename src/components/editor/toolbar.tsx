@@ -42,16 +42,12 @@ function ToolbarButtonComponent({ onClick, isActive, icon: Icon, tooltip }: Tool
 		</button>
 	);
 
-	if (tooltip) {
-		return (
-			<Tooltip>
-				<TooltipTrigger asChild>{button}</TooltipTrigger>
-				<TooltipContent sideOffset={4}>{tooltip}</TooltipContent>
-			</Tooltip>
-		);
-	}
-
-	return button;
+	return (
+		<Tooltip>
+			<TooltipTrigger asChild>{button}</TooltipTrigger>
+			<TooltipContent sideOffset={2} side="bottom">{tooltip}</TooltipContent>
+		</Tooltip>
+	);
 }
 
 function FontSizeButton() {

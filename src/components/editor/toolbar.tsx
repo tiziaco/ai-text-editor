@@ -107,45 +107,69 @@ function FontSizeButton() {
 
 	return (
 		<div className='flex items-center gap-x-0.5'>
-			<button
-				type="button"
-				onClick={decrement}
-				className={cn(
-					"h-7 w-7 shrink-0 flex items-center justify-center rounded-sm hover:bg-neutral-200/80"
-				)}>
-				<MinusIcon className="size-4" />
-			</button>
+			<Tooltip>
+				<TooltipTrigger asChild>
+					<button
+						type="button"
+						onClick={decrement}
+						aria-label="Decrease font size"
+						className={cn(
+							"h-7 w-7 shrink-0 flex items-center justify-center rounded-sm hover:bg-neutral-200/80"
+						)}>
+						<MinusIcon className="size-4" />
+					</button>
+				</TooltipTrigger>
+				<TooltipContent sideOffset={2} side="bottom">Decrease</TooltipContent>
+			</Tooltip>
 			{isEditing ? (
-				<input
-					type="text"
-					value={inputValue}
-					onChange={handleInputChange}
-					onBlur={handleInputBlur}
-					onKeyDown={handleKeyDown}
-					autoFocus
-					className="h-7 w-10 text-sm text-center rounded-sm border border-neutral-400 px-1 bg-transparent focus:outline-none focus:ring-0"
-				/>
+				<Tooltip>
+					<TooltipTrigger asChild>
+						<input
+							type="text"
+							value={inputValue}
+							onChange={handleInputChange}
+							onBlur={handleInputBlur}
+							onKeyDown={handleKeyDown}
+							autoFocus
+							aria-label="Edit font size"
+							className="h-7 w-10 text-sm text-center rounded-sm border border-neutral-400 px-1 bg-transparent focus:outline-none focus:ring-0"
+						/>
+					</TooltipTrigger>
+					<TooltipContent sideOffset={2} side="bottom">Edit font size</TooltipContent>
+				</Tooltip>
 			) : (
-				<button
-					type="button"
-					onClick={() => {
-						setIsEditing(true);
-						setFontSize(currentFontSize); 
-					}}
-					className={cn(
-						"h-7 w-10 text-sm text-center shrink-0 border border-neutral-400 rounded-sm bg-transparent cursor-text"
-					)}>
-					{currentFontSize}
-				</button>
+				<Tooltip>
+					<TooltipTrigger asChild>
+						<button
+							type="button"
+							onClick={() => {
+								setIsEditing(true);
+								setFontSize(currentFontSize); 
+							}}
+							aria-label="Font size"
+							className={cn(
+								"h-7 w-10 text-sm text-center shrink-0 border border-neutral-400 rounded-sm bg-transparent cursor-text"
+							)}>
+							{currentFontSize}
+						</button>
+					</TooltipTrigger>
+					<TooltipContent sideOffset={2} side="bottom">Font size</TooltipContent>
+				</Tooltip>
 			)}
-			<button
-				type="button"
-				onClick={increment}
-				className={cn(
-					"h-7 w-7 shrink-0 flex items-center justify-center rounded-sm hover:bg-neutral-200/80"
-				)}>
-				<PlusIcon className="size-4" />
-			</button>
+			<Tooltip>
+				<TooltipTrigger asChild>
+					<button
+						type="button"
+						onClick={increment}
+						aria-label="Increase font size"
+						className={cn(
+							"h-7 w-7 shrink-0 flex items-center justify-center rounded-sm hover:bg-neutral-200/80"
+						)}>
+						<PlusIcon className="size-4" />
+					</button>
+				</TooltipTrigger>
+				<TooltipContent sideOffset={2} side="bottom">Increase</TooltipContent>
+			</Tooltip>
 		</div>
 	);
 }

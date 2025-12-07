@@ -33,6 +33,7 @@ export default function Editor({ initialContent }: EditorProps) {
 	});
 
 	const editor = useEditor({
+		autofocus: true,
 		onCreate({ editor }) {
 			setEditor(editor)
 			// If editor is empty and we have initialContent, set it

@@ -8,8 +8,8 @@ import {
 	DropdownMenuItem,
 	DropdownMenuTrigger,
 } from "../ui/dropdown-menu";
-import RemoveDialog from "./remove-dialog";
-import RenameDialog from "./rename-dialog";
+import { RemoveDialog } from "@/components/editor/ui/dialogs/remove-dialog";
+import { RenameDialog } from "@/components/editor/ui/dialogs/rename-dialog";
 
 
 interface DocumentMenuProps {

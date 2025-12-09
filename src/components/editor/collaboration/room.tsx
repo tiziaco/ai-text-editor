@@ -7,10 +7,10 @@ import {
 	RoomProvider,
 	ClientSideSuspense,
 } from "@liveblocks/react/suspense";
-import FullscreenLoader from "../loaders/fullscreen-loader";
+import FullscreenLoader from "../../loaders/fullscreen-loader";
 import { getUsers, getDocuments } from "@/app/documents/[documentId]/actions";
 import { toast } from "sonner";
-import { Id } from "../../../convex/_generated/dataModel";
+import { Id } from "../../../../convex/_generated/dataModel";
 
 type User = {
 	id: string;

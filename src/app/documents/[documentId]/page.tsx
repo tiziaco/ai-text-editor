@@ -1,7 +1,7 @@
 import { auth } from "@clerk/nextjs/server";
 import { preloadQuery } from "convex/nextjs";
 
-import { Document } from "@/components/editor/document";
+import { DocsLayoutDocument } from "@/components/editor";
 
 import { Id } from "../../../../convex/_generated/dataModel";
 import { api } from "../../../../convex/_generated/api";
@@ -31,6 +31,6 @@ export default async function DocumentIdPage({ params }: DocumentIdPageProps) {
 	);
 
 	return (
-		<Document preloadedDocument={preloadedDocument} />
+		<DocsLayoutDocument preloadedDocument={preloadedDocument} />
 	);
 }

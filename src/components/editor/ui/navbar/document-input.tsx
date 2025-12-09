@@ -3,9 +3,9 @@ import { useRef, useState } from "react";
 import { BsCloudCheck, BsCloudSlash } from "react-icons/bs"
 
 import { useDebouncedCallback } from "use-debounce";
-import { api } from "../../../convex/_generated/api";
+import { api } from "../../../../../convex/_generated/api";
 import { toast } from "sonner";
-import { Id } from "../../../convex/_generated/dataModel";
+import { Id } from "../../../../../convex/_generated/dataModel";
 import { useStatus } from "@liveblocks/react";
 import { LoaderIcon } from "lucide-react";
 
@@ -14,7 +14,7 @@ interface DocumentInputProps {
 	title: string;
 }
 
-export default function DocumentInput({ id, title }: DocumentInputProps) {
+export function DocumentInput({ id, title }: DocumentInputProps) {
 	const status = useStatus();
 
 	const [value, setValue] = useState(title);

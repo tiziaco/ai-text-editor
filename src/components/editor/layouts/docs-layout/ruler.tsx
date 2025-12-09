@@ -6,7 +6,7 @@ import { useStorage, useMutation } from '@liveblocks/react'
 
 const markers = Array.from({ length: 83 }, (_, i) => i)
 
-export default function Ruler() {
+export function Ruler() {
 	const leftMargin = useStorage((root) => root.leftMargin) ?? 56;
 	const rightMargin = useStorage((root) => root.rightMargin) ?? 56;
 

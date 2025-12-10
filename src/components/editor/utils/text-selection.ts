@@ -1,16 +1,12 @@
 import type { Editor } from "@tiptap/react";
-import { Fragment, type Node } from "@tiptap/pm/model";
 
-// Get the text before a given position in markdown format
-export const getPrevText = (editor: Editor, position: number) => {
-  const nodes: Node[] = [];
-  editor.state.doc.forEach((node, pos) => {
-    if (pos >= position) return false;
-    nodes.push(node);
-    return true;
-  });
-  const fragment = Fragment.fromArray(nodes);
-  const doc = editor.state.doc.copy(fragment);
+// Get the text before a given position in plain text format
+export const getPrevText = (editor: Editor, position: number): string => {
+	return editor.state.doc.textBetween(0, position, '\n\n');
+};
 
-  return editor.storage.markdown.serializer.serialize(doc) as string;
+// Get selected text as plain text
+export const getSelectionText = (editor: Editor): string => {
+	const { from, to } = editor.state.selection;
+	return editor.state.doc.textBetween(from, to, ' ');
 };

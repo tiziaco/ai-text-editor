@@ -14,6 +14,7 @@ export async function POST(req: Request): Promise<Response> {
   }
 
   const { prompt, option, command } = await req.json();
+  
   const messages = match(option)
     .with("continue", () => [
       {
@@ -94,14 +95,13 @@ export async function POST(req: Request): Promise<Response> {
     .run();
 
   const result = streamText({
-    prompt: messages[messages.length - 1].content,
+    messages: messages as any,
     maxOutputTokens: 4096,
-    temperature: 0.7,
-    topP: 1,
-    frequencyPenalty: 0,
-    presencePenalty: 0,
-    model: openai("gpt-5-mini"),
+    model: openai("gpt-4o-mini"),
+    onFinish: ({ text }) => {
+      console.log('OpenAI response:', { length: text.length, preview: text.substring(0, 100) });
+    },
   });
 
-  return result.toTextStreamResponse();
+  return result.toUIMessageStreamResponse();
 }

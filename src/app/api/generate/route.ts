@@ -98,9 +98,6 @@ export async function POST(req: Request): Promise<Response> {
     messages: messages as any,
     maxOutputTokens: 4096,
     model: openai("gpt-4o-mini"),
-    onFinish: ({ text }) => {
-      console.log('OpenAI response:', { length: text.length, preview: text.substring(0, 100) });
-    },
   });
 
   return result.toUIMessageStreamResponse();

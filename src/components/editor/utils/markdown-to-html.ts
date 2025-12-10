@@ -12,9 +12,17 @@ export function markdownToHTML(markdown: string): string {
     gfm: true,    // GitHub Flavored Markdown
   }) as string;
   
+  // Decode HTML entities (&#39; -> ', &quot; -> ", etc.)
+  const decoded = html
+    .replace(/&#39;/g, "'")
+    .replace(/&quot;/g, '"')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>');
+  
   // Remove wrapping <p> tags if the content is inline
   // Tiptap handles paragraph wrapping automatically
-  const trimmed = html.trim();
+  const trimmed = decoded.trim();
   if (trimmed.startsWith('<p>') && trimmed.endsWith('</p>') && trimmed.split('<p>').length === 2) {
     return trimmed.slice(3, -4);
   }

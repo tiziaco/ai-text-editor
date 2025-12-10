@@ -55,7 +55,8 @@ const AISelectorCommands = ({ onSelect }: AISelectorCommandsProps) => {
       <CommandGroup heading="Use AI to do more">
         <CommandItem
           onSelect={() => {
-            const pos = editor.state.selection.from;
+            // Use selection.to (end of selection) to get all text up to that point
+            const pos = editor.state.selection.to;
             const text = getPrevText(editor, pos);
             onSelect(text, "continue");
           }}

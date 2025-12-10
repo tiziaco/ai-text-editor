@@ -30,7 +30,7 @@ export function AISelector({ onOpenChange }: AISelectorProps) {
     api: "/api/generate",
     onError: (error) => {
       // Detect rate limit (429) errors from the API.
-      // The SDK may attach status to the Error object itself or within response.
+      // TODO: improve error handling in the future
       const status = (error as any)?.status || (error as any)?.response?.status;
       const isRateLimited = status === 429;
 
@@ -40,6 +40,9 @@ export function AISelector({ onOpenChange }: AISelectorProps) {
         toast.error(error.message || "An error occurred while generating content.");
       }
     },
+    // onFinish: (prompt, completion) => {
+    //   console.log('AI Completion finished:', { prompt, completion });
+    // },
   });
 
   const hasCompletion = completion.length > 0;
@@ -47,7 +50,8 @@ export function AISelector({ onOpenChange }: AISelectorProps) {
   // Convert markdown completion to HTML for Tiptap
   const completionHTML = useMemo(() => {
     if (!completion) return "";
-    return markdownToHTML(completion);
+    const html = markdownToHTML(completion);
+    return html;
   }, [completion]);
 
   return (
@@ -110,7 +114,9 @@ export function AISelector({ onOpenChange }: AISelectorProps) {
               completion={completionHTML}
             />
           ) : (
-            <AISelectorCommands onSelect={(value, option) => complete(value, { body: { option } })} />
+            <AISelectorCommands onSelect={(value, option) => {
+              complete('', { body: { prompt: value, option } });
+            }} />
           )}
         </>
       )}

@@ -6,6 +6,8 @@ import { useStorage } from '@liveblocks/react/suspense'
 import { useEditorStore } from '@/store/use-editor-store'
 import { Threads } from '../collaboration/threads'
 import { createPasteHandler } from '../utils/paste-handler'
+import { useState } from 'react'
+import GenerativeMenuSwitch from '../generative/generative-menu-switch'
 import {
 	starterKitConfig,
 	textStyleConfig,
@@ -27,6 +29,7 @@ interface EditorProps {
 export default function Editor({ initialContent }: EditorProps) {
 	const leftMargin = useStorage((root) => root.leftMargin);
 	const rightMargin = useStorage((root) => root.rightMargin);
+	const [openAI, setOpenAI] = useState(false);
 
 	const { setEditor } = useEditorStore();
 	const liveblocks = useLiveblocksExtension({
@@ -95,6 +98,13 @@ export default function Editor({ initialContent }: EditorProps) {
 	return (
 		<>
 			<EditorContent editor={editor}/>
+			{editor && (
+				<GenerativeMenuSwitch open={openAI} onOpenChange={setOpenAI}>
+					<div className="flex items-center gap-1 p-1">
+						{/* You can add other formatting buttons here */}
+					</div>
+				</GenerativeMenuSwitch>
+			)}
 			<Threads editor={editor} />
 		</>
 	)

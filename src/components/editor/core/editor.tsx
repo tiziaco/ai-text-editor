@@ -16,6 +16,7 @@ import {
 	taskListConfig,
 	taskItemConfig,
 	highlightConfig,
+	aiHighlightConfig,
 } from './configurations'
 
 
@@ -83,6 +84,7 @@ export default function Editor({ initialContent }: EditorProps) {
 			tableConfig,
 			textStyleConfig,
 			highlightConfig,
+			aiHighlightConfig,
 			taskItemConfig,
 			taskListConfig,
 		],

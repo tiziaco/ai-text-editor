@@ -1,5 +1,5 @@
 import { ArrowDownWideNarrow, CheckCheck, RefreshCcwDot, StepForward, WrapText } from "lucide-react";
-import { getPrevText } from "../utils/text-selection";
+import { getPrevText, getSelectionText } from "../utils/text-selection";
 import { useRequiredEditor } from "@/hooks/use-required-editor";
 import { CommandGroup, CommandItem, CommandSeparator } from "@/components/ui/command";
 
@@ -39,8 +39,7 @@ const AISelectorCommands = ({ onSelect }: AISelectorCommandsProps) => {
         {options.map((option) => (
           <CommandItem
             onSelect={(value) => {
-              const slice = editor.state.selection.content();
-              const text = editor.storage.markdown.serializer.serialize(slice.content);
+              const text = getSelectionText(editor);
               onSelect(text, value);
             }}
             className="flex gap-2 px-4"

@@ -6,14 +6,15 @@ import { useCompletion } from '@ai-sdk/react'
 import { ArrowUp, Loader2 } from "lucide-react";
 import { useRequiredEditor } from "@/hooks/use-required-editor";
 import { addAIHighlight } from "@/components/editor/extensions/ai-highlight";
-import { useState } from "react";
-import Markdown from "react-markdown";
+import { useState, useMemo } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Sparkles } from "lucide-react";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import AICompletionCommands from "./ai-completion-command";
 import AISelectorCommands from "./ai-selector-commands";
+import { getSelectionText } from "../utils/text-selection";
+import { markdownToHTML } from "../utils/markdown-to-html";
 //TODO: I think it makes more sense to create a custom Tiptap extension for this functionality https://tiptap.dev/docs/editor/ai/introduction
 
 interface AISelectorProps {
@@ -43,21 +44,28 @@ export function AISelector({ onOpenChange }: AISelectorProps) {
 
   const hasCompletion = completion.length > 0;
 
+  // Convert markdown completion to HTML for Tiptap
+  const completionHTML = useMemo(() => {
+    if (!completion) return "";
+    return markdownToHTML(completion);
+  }, [completion]);
+
   return (
     <Command className="w-[350px]">
       {hasCompletion && (
         <div className="flex max-h-[400px]">
           <ScrollArea>
-            <div className="prose p-2 px-4 prose-sm">
-              <Markdown>{completion}</Markdown>
-            </div>
+            <div 
+              className="prose p-2 px-4 prose-sm"
+              dangerouslySetInnerHTML={{ __html: completionHTML }}
+            />
           </ScrollArea>
         </div>
       )}
 
       {isLoading && (
-        <div className="flex h-12 w-full items-center px-4 text-sm font-medium text-muted-foreground text-purple-500">
-          <Sparkles className="mr-2 h-4 w-4 shrink-0  " />
+        <div className="flex h-12 w-full items-center px-4 text-sm font-medium text-purple-500">
+          <Sparkles className="mr-2 h-4 w-4 shrink-0" />
           AI is thinking
           <div className="ml-2 mt-1">
             <Loader2 className="h-4 w-4 animate-spin" />
@@ -83,8 +91,7 @@ export function AISelector({ onOpenChange }: AISelectorProps) {
                     body: { option: "zap", command: inputValue },
                   }).then(() => setInputValue(""));
 
-                const slice = editor.state.selection.content();
-                const text = editor.storage.markdown.serializer.serialize(slice.content);
+                const text = getSelectionText(editor);
 
                 complete(text, {
                   body: { option: "zap", command: inputValue },
@@ -100,7 +107,7 @@ export function AISelector({ onOpenChange }: AISelectorProps) {
                 editor.chain().unsetHighlight().focus().run();
                 onOpenChange(false);
               }}
-              completion={completion}
+              completion={completionHTML}
             />
           ) : (
             <AISelectorCommands onSelect={(value, option) => complete(value, { body: { option } })} />

@@ -70,17 +70,23 @@ export const AIHighlight = Mark.create<AIHighlightOptions>({
     return {
       setAIHighlight:
         (attributes) =>
-        ({ commands }) => {
+        ({ commands, tr }) => {
+          // Add meta to prevent history tracking
+          tr.setMeta('addToHistory', false);
           return commands.setMark(this.name, attributes);
         },
       toggleAIHighlight:
         (attributes) =>
-        ({ commands }) => {
+        ({ commands, tr }) => {
+          // Add meta to prevent history tracking
+          tr.setMeta('addToHistory', false);
           return commands.toggleMark(this.name, attributes);
         },
       unsetAIHighlight:
         () =>
-        ({ commands }) => {
+        ({ commands, tr }) => {
+          // Add meta to prevent history tracking
+          tr.setMeta('addToHistory', false);
           return commands.unsetMark(this.name);
         },
     };
@@ -113,12 +119,20 @@ export const AIHighlight = Mark.create<AIHighlightOptions>({
 
 export const removeAIHighlight = (editor: Editor) => {
   const tr = editor.state.tr;
+
+  tr.setMeta('addToHistory', false);
   tr.removeMark(0, editor.state.doc.nodeSize - 2, editor.state.schema.marks["ai-highlight"]);
   editor.view.dispatch(tr);
 };
+
 export const addAIHighlight = (editor: Editor, color?: string) => {
-  editor
-    .chain()
-    .setAIHighlight({ color: color ?? "#c1ecf970" })
-    .run();
+  const tr = editor.state.tr;
+  
+  tr.setMeta('addToHistory', false);
+  tr.addMark(
+    editor.state.selection.from,
+    editor.state.selection.to,
+    editor.state.schema.marks["ai-highlight"].create({ color: color ?? "#c1ecf970" })
+  );
+  editor.view.dispatch(tr);
 };

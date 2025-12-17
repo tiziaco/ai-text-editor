@@ -7,7 +7,7 @@ import { useEditorStore } from '@/store/use-editor-store'
 import { Threads } from '../collaboration/threads'
 import { createPasteHandler } from '../utils/paste-handler'
 import { useState } from 'react'
-import GenerativeMenuSwitch from '../generative/generative-menu-switch'
+import AiBubbleMenu from '../generative/ai-bubble-menu-switch'
 import {
 	starterKitConfig,
 	textStyleConfig,
@@ -99,11 +99,11 @@ export default function Editor({ initialContent }: EditorProps) {
 		<>
 			<EditorContent editor={editor}/>
 			{editor && (
-				<GenerativeMenuSwitch open={openAI} onOpenChange={setOpenAI}>
+				<AiBubbleMenu open={openAI} onOpenChange={setOpenAI}>
 					<div className="flex items-center gap-1 p-1">
 						{/* You can add other formatting buttons here */}
 					</div>
-				</GenerativeMenuSwitch>
+				</AiBubbleMenu>
 			)}
 			<Threads editor={editor} />
 		</>

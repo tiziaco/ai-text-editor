@@ -3,7 +3,7 @@ import { EditorBubble } from "../ui/bubble-menu/editor-bubble";
 import { removeAIHighlight } from "../extensions/ai-highlight";
 import { Button } from "@/components/ui/button";
 import { Sparkles } from "lucide-react";
-import { AISelector } from "./ai-selector";
+import { AiPanel } from "./ai-panel";
 import { useRequiredEditor } from "@/hooks/use-required-editor";
 
 interface GenerativeMenuSwitchProps {
@@ -11,7 +11,7 @@ interface GenerativeMenuSwitchProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }
-const GenerativeMenuSwitch = ({ children, open, onOpenChange }: GenerativeMenuSwitchProps) => {
+const AiBubbleMenu = ({ children, open, onOpenChange }: GenerativeMenuSwitchProps) => {
   const editor = useRequiredEditor();
 
   useEffect(() => {
@@ -28,7 +28,7 @@ const GenerativeMenuSwitch = ({ children, open, onOpenChange }: GenerativeMenuSw
       }}
       className="flex w-fit max-w-[90vw] overflow-hidden rounded-md border border-muted bg-background shadow-xl"
     >
-      {open && <AISelector open={open} onOpenChange={onOpenChange} />}
+      {open && <AiPanel open={open} onOpenChange={onOpenChange} />}
       {!open && (
         <Fragment>
           <Button
@@ -47,4 +47,4 @@ const GenerativeMenuSwitch = ({ children, open, onOpenChange }: GenerativeMenuSw
   );
 };
 
-export default GenerativeMenuSwitch;
+export default AiBubbleMenu;

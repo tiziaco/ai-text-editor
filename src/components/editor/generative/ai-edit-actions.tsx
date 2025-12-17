@@ -30,7 +30,7 @@ interface AISelectorCommandsProps {
   onSelect: (value: string, option: string) => void;
 }
 
-const AISelectorCommands = ({ onSelect }: AISelectorCommandsProps) => {
+const AiEditActions = ({ onSelect }: AISelectorCommandsProps) => {
   const editor = useRequiredEditor();
 
   return (
@@ -71,4 +71,4 @@ const AISelectorCommands = ({ onSelect }: AISelectorCommandsProps) => {
   );
 };
 
-export default AISelectorCommands;
+export default AiEditActions;

@@ -12,7 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Sparkles } from "lucide-react";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import AICompletionCommands from "./ai-completion-command";
-import AISelectorCommands from "./ai-selector-commands";
+import AiEditActions from "./ai-edit-actions";
 import { getSelectionText } from "../utils/text-selection";
 import { markdownToHTML } from "../utils/markdown-to-html";
 //TODO: I think it makes more sense to create a custom Tiptap extension for this functionality https://tiptap.dev/docs/editor/ai/introduction
@@ -22,7 +22,7 @@ interface AISelectorProps {
   onOpenChange: (open: boolean) => void;
 }
 
-export function AISelector({ onOpenChange }: AISelectorProps) {
+export function AiPanel({ onOpenChange }: AISelectorProps) {
   const editor = useRequiredEditor();
   const [inputValue, setInputValue] = useState("");
 
@@ -114,7 +114,7 @@ export function AISelector({ onOpenChange }: AISelectorProps) {
               completion={completionHTML}
             />
           ) : (
-            <AISelectorCommands onSelect={(value, option) => {
+            <AiEditActions onSelect={(value, option) => {
               complete('', { body: { prompt: value, option } });
             }} />
           )}

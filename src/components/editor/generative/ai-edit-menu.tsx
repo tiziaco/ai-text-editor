@@ -8,29 +8,33 @@ const options = [
     value: "improve",
     label: "Improve writing",
     icon: RefreshCcwDot,
+    mode: "replace" as const,
   },
   {
     value: "fix",
     label: "Fix grammar",
     icon: CheckCheck,
+    mode: "replace" as const,
   },
   {
     value: "shorter",
     label: "Make shorter",
     icon: ArrowDownWideNarrow,
+    mode: "replace" as const,
   },
   {
     value: "longer",
     label: "Make longer",
     icon: WrapText,
+    mode: "replace" as const,
   },
 ];
 
 interface AISelectorCommandsProps {
-  onSelect: (value: string, option: string) => void;
+  onSelect: (value: string, option: string, mode: "insert" | "replace") => void;
 }
 
-const AiEditActions = ({ onSelect }: AISelectorCommandsProps) => {
+const AiEditMenu = ({ onSelect }: AISelectorCommandsProps) => {
   const editor = useRequiredEditor();
 
   return (
@@ -40,7 +44,7 @@ const AiEditActions = ({ onSelect }: AISelectorCommandsProps) => {
           <CommandItem
             onSelect={(value) => {
               const text = getSelectionText(editor);
-              onSelect(text, value);
+              onSelect(text, value, option.mode);
             }}
             className="flex gap-2 px-4"
             key={option.value}
@@ -58,7 +62,7 @@ const AiEditActions = ({ onSelect }: AISelectorCommandsProps) => {
             // Use selection.to (end of selection) to get all text up to that point
             const pos = editor.state.selection.to;
             const text = getPrevText(editor, pos);
-            onSelect(text, "continue");
+            onSelect(text, "continue", "insert");
           }}
           value="continue"
           className="gap-2 px-4"
@@ -71,4 +75,4 @@ const AiEditActions = ({ onSelect }: AISelectorCommandsProps) => {
   );
 };
 
-export default AiEditActions;
+export default AiEditMenu;

@@ -51,6 +51,18 @@ export const AIHighlight = Mark.create<AIHighlightOptions>({
           };
         },
       },
+      originalText: {
+        default: null,
+        parseHTML: (element) => element.getAttribute("data-original-text"),
+        renderHTML: (attributes) => {
+          if (!attributes.originalText) {
+            return {};
+          }
+          return {
+            "data-original-text": attributes.originalText,
+          };
+        },
+      },
     };
   },
 

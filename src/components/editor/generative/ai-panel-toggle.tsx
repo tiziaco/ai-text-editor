@@ -11,14 +11,16 @@ interface GenerativeMenuSwitchProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }
-const AiBubbleMenu = ({ children, open, onOpenChange }: GenerativeMenuSwitchProps) => {
+const AiPanelToggle = ({ children, open, onOpenChange }: GenerativeMenuSwitchProps) => {
   const editor = useRequiredEditor();
 
   useEffect(() => {
     if (!open) removeAIHighlight(editor);
   }, [open]);
+	
   return (
     <EditorBubble
+      pluginKey="ai-bubble-menu"
       options={{
         placement: open ? "bottom-start" : "top",
         onHide: () => {
@@ -47,4 +49,4 @@ const AiBubbleMenu = ({ children, open, onOpenChange }: GenerativeMenuSwitchProp
   );
 };
 
-export default AiBubbleMenu;
+export default AiPanelToggle;

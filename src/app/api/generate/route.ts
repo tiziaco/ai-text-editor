@@ -98,7 +98,10 @@ export async function POST(req: Request): Promise<Response> {
     messages: messages as any,
     maxOutputTokens: 4096,
     model: openai("gpt-4o-mini"),
+    // onChunk: ({ chunk }) => {
+    //   console.log('API streaming chunk:', chunk);
+    // },
   });
-
-  return result.toUIMessageStreamResponse();
+	// return result.toUIMessageStreamResponse();
+  return result.toTextStreamResponse();
 }

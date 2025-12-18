@@ -7,7 +7,7 @@ import { useEditorStore } from '@/store/use-editor-store'
 import { Threads } from '../collaboration/threads'
 import { createPasteHandler } from '../utils/paste-handler'
 import { useState } from 'react'
-import AiBubbleMenu from '../generative/ai-bubble-menu-switch'
+import AiPanelToggle from '../generative/ai-panel-toggle'
 import { AIReviewMenu } from '../generative/ai-review-menu'
 import {
 	starterKitConfig,
@@ -100,11 +100,11 @@ export default function Editor({ initialContent }: EditorProps) {
 		<>
 			<EditorContent editor={editor}/>
 			{editor && (
-				<AiBubbleMenu open={openAI} onOpenChange={setOpenAI}>
+				<AiPanelToggle open={openAI} onOpenChange={setOpenAI}>
 					<div className="flex items-center gap-1 p-1">
 						{/* You can add other formatting buttons here */}
 					</div>
-				</AiBubbleMenu>
+				</AiPanelToggle>
 			)}
 			{editor && <AIReviewMenu />}
 			<Threads editor={editor} />

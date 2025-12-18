@@ -8,6 +8,7 @@ import { Threads } from '../collaboration/threads'
 import { createPasteHandler } from '../utils/paste-handler'
 import { useState } from 'react'
 import AiBubbleMenu from '../generative/ai-bubble-menu-switch'
+import { AIReviewMenu } from '../generative/ai-review-menu'
 import {
 	starterKitConfig,
 	textStyleConfig,
@@ -105,6 +106,7 @@ export default function Editor({ initialContent }: EditorProps) {
 					</div>
 				</AiBubbleMenu>
 			)}
+			{editor && <AIReviewMenu />}
 			<Threads editor={editor} />
 		</>
 	)

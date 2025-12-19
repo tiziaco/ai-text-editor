@@ -10,6 +10,7 @@ import { toast } from "sonner";
 
 import AiEditMenu from "./ai-edit-menu";
 import { getSelectionText } from "../utils/text-selection";
+import { addAIHighlight } from "../extensions/ai-highlight";
 import { 
   insertStreamingCompletion, 
   type AICompletionState 
@@ -156,6 +157,7 @@ export function AiPanel({ onOpenChange }: AiPanelProps) {
                 onValueChange={setInputValue}
                 autoFocus
                 placeholder="Ask AI to edit or generate..."
+                onFocus={() => addAIHighlight(editor)}
               />
               {inputValue && (
                 <Button

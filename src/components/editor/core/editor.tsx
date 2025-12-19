@@ -20,6 +20,8 @@ import {
 	taskItemConfig,
 	highlightConfig,
 	aiHighlightConfig,
+	aiGenerationConfig,
+	aiCompletionConfig,
 } from './configurations'
 
 
@@ -89,6 +91,8 @@ export default function Editor({ initialContent }: EditorProps) {
 			textStyleConfig,
 			highlightConfig,
 			aiHighlightConfig,
+			aiCompletionConfig,
+			aiGenerationConfig,
 			taskItemConfig,
 			taskListConfig,
 		],

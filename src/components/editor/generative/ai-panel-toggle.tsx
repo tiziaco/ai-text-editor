@@ -14,10 +14,9 @@ interface GenerativeMenuSwitchProps {
 const AiPanelToggle = ({ children, open, onOpenChange }: GenerativeMenuSwitchProps) => {
   const editor = useRequiredEditor();
 
-  // Don't automatically remove highlights when panel closes
-  // The highlights should persist for review and should only be removed
-  // when the user explicitly accepts or discards them
-  // Original code: useEffect(() => { if (!open) removeAIHighlight(editor); }, [open]);
+  useEffect(() => {
+    if (!open) removeAIHighlight(editor);
+  }, [open]);
 	
   return (
     <EditorBubble

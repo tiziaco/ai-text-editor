@@ -1,6 +1,7 @@
 import { Extension } from "@tiptap/core";
 import { Plugin, PluginKey } from "@tiptap/pm/state";
 import { Mapping } from "@tiptap/pm/transform";
+import { TextSelection } from "@tiptap/pm/state";
 import type {
   AiGenerationStorage,
   AiGenerateOptions,
@@ -207,7 +208,7 @@ export const AiGeneration = Extension.create<AiGenerationOptions>({
 
           // Set cursor position in the same transaction
           const cursorPos = mode === "replace" ? originalFrom + (originalText?.length || 0) : originalTo;
-          tr.setSelection(state.selection.constructor.near(tr.doc.resolve(cursorPos)));
+          tr.setSelection(TextSelection.create(tr.doc, cursorPos));
 
           dispatch(tr);
 

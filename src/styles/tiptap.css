@@ -173,4 +173,31 @@
       margin: 0;
     }
   }
+
+  /* AI Highlight - for selected context (blue tint) */
+  mark[data-ai-highlight] {
+    background-color: #c1ecf970;
+    color: inherit;
+    padding: 0.125rem 0;
+    border-radius: 0.125rem;
+  }
+
+  /* AI Completion - for generated content (green tint) */
+  mark[data-ai-completion] {
+    background-color: #86efac70;
+    color: inherit;
+    padding: 0.125rem 0;
+    border-radius: 0.125rem;
+    animation: ai-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  /* Pulse animation for AI completion to draw attention */
+  @keyframes ai-pulse {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.7;
+    }
+  }
 }

@@ -101,18 +101,6 @@ export function AiPanel({ onOpenChange }: AiPanelProps) {
     }
   };
 
-  const handleAccept = () => {
-    setCompletionState(null);
-    setIsStreaming(false);
-    onOpenChange(false);
-  };
-
-  const handleDiscard = () => {
-    setCompletionState(null);
-    setIsStreaming(false);
-    onOpenChange(false);
-  };
-
   const handleSelectAction = (text: string, option: string, mode: "insert" | "replace") => {
     const { from, to } = editor.state.selection;
     const originalText = editor.state.doc.textBetween(from, to);

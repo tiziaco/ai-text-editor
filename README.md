@@ -142,4 +142,9 @@ Access is enforced both in Convex mutations and in the Liveblocks authorization 
 
 ## License
 
-MIT
+This project is dual-licensed:
+
+- **Non-Commercial Use**: [MIT License](LICENSE) — Free for educational, personal, and non-commercial projects
+- **Commercial Use**: Requires explicit written permission. For commercial licensing inquiries, please contact the project maintainers
+
+If you wish to use this code for any commercial purpose, profit-generating activity, or business application, you must obtain a commercial license agreement first.

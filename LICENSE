@@ -1,0 +1,73 @@
+DUAL LICENSE AGREEMENT
+
+AI Text Editor
+Copyright (c) 2026 Tiziano Iacovelli
+
+===============================================================================
+PART 1: NON-COMMERCIAL LICENSE (MIT)
+===============================================================================
+
+For non-commercial use, this software is licensed under the MIT License:
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+1. The above copyright notice and this permission notice shall be included in all
+   copies or substantial portions of the Software.
+
+2. This software is provided on an "AS IS" basis, WITHOUT WARRANTY OF ANY KIND,
+   EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+
+===============================================================================
+PART 2: COMMERCIAL LICENSE
+===============================================================================
+
+WHAT REQUIRES A COMMERCIAL LICENSE?
+
+You must obtain a separate commercial license agreement if you intend to:
+- Use this code or derivatives in any commercial product or service
+- Use this code for any profit-generating activity or business purpose
+- Deploy this code as part of a revenue-generating application
+- Sell or license software that incorporates this code
+- Provide this code or its functionality as a service to paying customers
+- Use this code in any way that generates revenue, directly or indirectly
+
+WHAT DOES NOT REQUIRE A COMMERCIAL LICENSE?
+
+You are free to use this code under the MIT License (Part 1) for:
+- Personal, educational, and learning projects
+- Open-source projects (non-profit)
+- Internal corporate use (non-revenue generating)
+- Evaluation and testing purposes
+
+HOW TO OBTAIN A COMMERCIAL LICENSE?
+
+To use this project for commercial purposes, you must:
+1. Contact the project maintainer at: [Add your contact email]
+2. Negotiate licensing terms including fees, scope of use, and requirements
+3. Execute a formal written commercial license agreement
+4. Comply with all conditions outlined in your agreement
+
+ENFORCEMENT
+
+Unauthorized commercial use of this software may result in legal action,
+including cease and desist notices, damages, and attorney fees as permitted
+by applicable law.
+
+===============================================================================
+QUESTIONS?
+
+If you are unsure whether your use case requires a commercial license,
+please contact the maintainer before using this code.
+
+Last Updated: March 2, 2026

@@ -29,7 +29,7 @@ A collaborative rich text editor built with Next.js, featuring real-time multi-u
 
 ## Prerequisites
 
-- Node.js 18+
+- Node.js 22+
 - npm
 - Accounts and API keys for:
   - [Clerk](https://clerk.com) — authentication
@@ -42,7 +42,7 @@ A collaborative rich text editor built with Next.js, featuring real-time multi-u
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/your-username/ai-text-editor.git
+git clone https://github.com/tiziaco/ai-text-editor.git
 cd ai-text-editor
 ```
 
@@ -82,6 +82,12 @@ npx convex dev
 ```
 
 This starts the Convex development server and auto-generates types in `convex/_generated/`.
+
+### 4. Build the application
+
+```bash
+npm run dbuild
+```
 
 ### 5. Start the development server
 

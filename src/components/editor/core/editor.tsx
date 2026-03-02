@@ -34,7 +34,7 @@ export default function Editor({ initialContent }: EditorProps) {
 	const rightMargin = useStorage((root) => root.rightMargin);
 	const [openAI, setOpenAI] = useState(false);
 
-	const { setEditor } = useEditorStore();
+	const { setEditor, editor: storeEditor } = useEditorStore();
 	const liveblocks = useLiveblocksExtension({
 		initialContent: initialContent,
 		offlineSupport_experimental: true,
@@ -55,6 +55,12 @@ export default function Editor({ initialContent }: EditorProps) {
 		},
 		onDestroy() {
 			setEditor(null)
+		},
+		onUpdate({ editor }) {
+			setEditor(editor)
+		},
+		onSelectionUpdate({ editor }) {
+			setEditor(editor)
 		},
 		editorProps: {
 			attributes: {
@@ -85,14 +91,14 @@ export default function Editor({ initialContent }: EditorProps) {
 	return (
 		<>
 			<EditorContent editor={editor}/>
-			{editor && (
+			{storeEditor && (
 				<AiPanelToggle open={openAI} onOpenChange={setOpenAI}>
 					<div className="flex items-center gap-1 p-1">
 						{/* You can add other formatting buttons here */}
 					</div>
 				</AiPanelToggle>
 			)}
-			{editor && <AIReviewMenu />}
+			{storeEditor && <AIReviewMenu />}
 			<Threads editor={editor} />
 		</>
 	)

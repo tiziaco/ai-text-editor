@@ -6,7 +6,13 @@ interface EditorState {
 	setEditor: (editor: Editor | null) => void;
 }
 
-export const useEditorStore = create<EditorState>()((set) => ({
+export const useEditorStore = create<EditorState>()((set, get) => ({
 	editor: null,
-	setEditor: (editor) => set({ editor }),
+	setEditor: (editor) => {
+		// Only update if editor reference actually changed
+		// This prevents infinite loops from event callbacks
+		if (get().editor !== editor) {
+			set({ editor });
+		}
+	},
 }));

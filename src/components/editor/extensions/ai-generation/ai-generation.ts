@@ -56,7 +56,7 @@ export const AiGeneration = Extension.create<AiGenerationOptions>({
        */
       aiGenerate:
         (options: AiGenerateOptions) =>
-        ({ editor, state }) => {
+        ({ editor, state, dispatch }) => {
           const { prompt, option, command, mode, onComplete, onError } = options;
           
           // Capture selection positions BEFORE any modifications
@@ -121,7 +121,7 @@ export const AiGeneration = Extension.create<AiGenerationOptions>({
 
       /**
        * Accept the current AI completion
-       * Removes the completion mark and adds to history
+       * Creates ONE history entry with the final content (no marks)
        */
       aiAccept:
         () =>
@@ -131,21 +131,36 @@ export const AiGeneration = Extension.create<AiGenerationOptions>({
 
           if (!dispatch) return true;
 
-          // Create transaction that WILL be added to history
+          const { completionStartPos, completionEndPos } = completionState;
+
+          // Get the generated content (currently has marks)
+          const generatedContent = state.doc.textBetween(
+            completionStartPos,
+            completionEndPos,
+            ""
+          );
+
+          // Create ONE transaction that does everything
           const tr = state.tr;
           tr.setMeta("addToHistory", true);
           tr.setMeta("aiAccept", true);
 
-          // Check if marks exist before trying to remove them
+          // Step 1: Delete content with marks
+          tr.delete(completionStartPos, completionEndPos);
+
+          // Step 2: Re-insert content without marks at the same position
+          tr.insertText(generatedContent, completionStartPos);
+
+          // Step 3: Remove any remaining marks from entire document
           const completionMark = state.schema.marks["ai-completion"];
           const highlightMark = state.schema.marks["ai-highlight"];
 
           if (completionMark) {
-            tr.removeMark(0, state.doc.nodeSize - 2, completionMark);
+            tr.removeMark(0, tr.doc.nodeSize - 2, completionMark);
           }
 
           if (highlightMark) {
-            tr.removeMark(0, state.doc.nodeSize - 2, highlightMark);
+            tr.removeMark(0, tr.doc.nodeSize - 2, highlightMark);
           }
 
           dispatch(tr);

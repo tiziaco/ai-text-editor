@@ -190,8 +190,12 @@
     border-radius: 0.125rem;
     animation: ai-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
   }
+}
 
-  /* Pulse animation for AI completion to draw attention */
+/* Tailwind v4 @theme block for custom animations */
+@theme {
+  --animate-ai-pulse: ai-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  
   @keyframes ai-pulse {
     0%, 100% {
       opacity: 1;
